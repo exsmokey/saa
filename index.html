@@ -113,7 +113,6 @@
       margin: 0 auto;
     }
 
-    /* Ylätunniste */
     header {
       display: flex;
       flex-direction: column;
@@ -202,7 +201,6 @@
       background-color: var(--surface-3);
     }
 
-    /* Klikattavat Sammatin nostot */
     .badges-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
@@ -304,7 +302,6 @@
       opacity: 0.8;
     }
 
-    /* Mobiilin pikavälilehdet */
     .mobile-tabs {
       display: none;
       background-color: var(--card-bg);
@@ -359,7 +356,6 @@
       }
     }
 
-    /* Korttiruudukko */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,7 +491,6 @@
       height: 32px;
     }
 
-    /* Lämpötilapalkki (Range Bar) */
     .temp-range-cell {
       display: flex;
       align-items: center;
@@ -570,7 +565,6 @@
       color: var(--accent);
     }
 
-    /* Tuntiennuste + kaavio */
     .hourly-panel {
       display: none;
       background-color: var(--surface-2);
@@ -724,7 +718,6 @@
         </div>
       </div>
 
-      <!-- Klikattavat Sammatin nostot -->
       <div class="badges-bar" id="sammatti-badges">
         <div class="stat-badge coldest-badge" id="badge-min-temp" role="button" tabindex="0" title="Klikkaa avataksesi kylmimmän päivän tuntiennusteen">
           <div class="badge-left">
@@ -772,7 +765,6 @@
       </div>
     </header>
 
-    <!-- Mobiilin pikavälilehdet -->
     <nav class="mobile-tabs" aria-label="Paikkakuntavalinta">
       <button class="tab-btn active" data-tab="katajanokka" onclick="setMobileTab('katajanokka')">Katajanokka</button>
       <button class="tab-btn" data-tab="sammatti" onclick="setMobileTab('sammatti')">Sammatti</button>
@@ -827,35 +819,27 @@
     const WEEKDAYS = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
     let weatherStore = {};
 
-    /* Yhtenäiset SVG-sääikonit */
     function getWeatherSvg(code, size = 26) {
       const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
 
-      // Selkeä
       if (code === 0) {
         return `<svg ${s} stroke="#f59e0b"><circle cx="12" cy="12" r="4.5" fill="#fbbf24" fill-opacity="0.35"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`;
       }
-      // Enimmäkseen selkeä / puolipilvinen
       if (code === 1 || code === 2) {
         return `<svg ${s}><circle cx="9.5" cy="9.5" r="3.5" stroke="#f59e0b" fill="#fbbf24" fill-opacity="0.35"/><path d="M9.5 3.5V5M4.5 9.5H3M6 6L4.9 4.9M13 6l1.1-1.1" stroke="#f59e0b"/><path d="M8.5 19h8.2a3.3 3.3 0 0 0 .4-6.58A4.8 4.8 0 0 0 7.7 11.2 3.8 3.8 0 0 0 8.5 19Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.25"/></svg>`;
       }
-      // Pilvinen
       if (code === 3) {
         return `<svg ${s} stroke="#64748b"><path d="M7.5 18.5h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.8 9.2 4.5 4.5 0 0 0 7.5 18.5Z" fill="#94a3b8" fill-opacity="0.28"/></svg>`;
       }
-      // Sumu
       if (code === 45 || code === 48) {
         return `<svg ${s} stroke="#64748b"><path d="M4 9h16M3 13h18M5 17h14"/></svg>`;
       }
-      // Ukkonen
       if (code >= 95) {
         return `<svg ${s}><path d="M7 15.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 6.8 4.2 4.2 0 0 0 7 15.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.25"/><path d="M13 12.5l-2.5 4.5h3L11.5 21" stroke="#f59e0b"/></svg>`;
       }
-      // Lumisade
       if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
         return `<svg ${s}><path d="M7 14.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 5.8 4.2 4.2 0 0 0 7 14.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.2"/><path d="M9 17.5v3M7.7 18.3l2.6 1.4M10.3 18.3l-2.6 1.4M15 17.5v3M13.7 18.3l2.6 1.4M16.3 18.3l-2.6 1.4" stroke="#38bdf8"/></svg>`;
       }
-      // Vesisade / tihku / kuurot
       return `<svg ${s}><path d="M7 14.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 5.8 4.2 4.2 0 0 0 7 14.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.22"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3" stroke="#0284c7"/></svg>`;
     }
 
@@ -933,7 +917,6 @@
       return grouped;
     }
 
-    /* Teeman vaihto */
     function toggleTheme() {
       const root = document.documentElement;
       const current = root.getAttribute("data-theme");
@@ -946,7 +929,6 @@
       }
     }
 
-    /* Mobiilin pikavälilehdet */
     function setMobileTab(tabKey) {
       const grid = document.getElementById("weather-grid");
       grid.setAttribute("data-mobile-view", tabKey);
@@ -956,14 +938,12 @@
       });
     }
 
-    /* Päivän avaus / sulku */
     function toggleDay(rowEl) {
       const wrapper = rowEl.closest(".day-wrapper");
       const isOpen = wrapper.classList.toggle("open");
       rowEl.setAttribute("aria-expanded", isOpen);
     }
 
-    /* Klikattava siirtymä Sammatin tiettyyn päivään */
     function jumpToSammattiDay(dayIndex) {
       const grid = document.getElementById("weather-grid");
       if (grid.getAttribute("data-mobile-view") === "katajanokka") {
@@ -998,6 +978,7 @@
     function updateSammattiBadges(data) {
       const daily = data.daily;
       const current = data.current;
+      const hourly = data.hourly;
       if (!daily || !daily.time) return;
 
       // 1. Alin lämpötila
@@ -1018,11 +999,12 @@
       bindBadgeClick(document.getElementById("badge-min-temp"), minIdx);
 
       // 2. Suurin vuorokausisade
-      let maxPrecip = daily.precipitation_sum[0];
+      let maxPrecip = daily.precipitation_sum[0] || 0;
       let rainIdx = 0;
       for (let i = 1; i < daily.precipitation_sum.length; i++) {
-        if (daily.precipitation_sum[i] > maxPrecip) {
-          maxPrecip = daily.precipitation_sum[i];
+        const val = daily.precipitation_sum[i] || 0;
+        if (val > maxPrecip) {
+          maxPrecip = val;
           rainIdx = i;
         }
       }
@@ -1034,8 +1016,16 @@
       document.getElementById("badge-rain-sub").textContent = maxPrecip > 0 ? rainSub : "Poutajakso";
       bindBadgeClick(document.getElementById("badge-max-rain"), rainIdx);
 
-      // 3. Lumen syvyys nyt (Open-Meteo palauttaa metreissä -> * 100 = cm)
-      const snowDepthMeters = current && typeof current.snow_depth === "number" ? current.snow_depth : 0;
+      // 3. Lumen syvyys nyt (haetaan nykyisen tunnin kohdalta hourly.snow_depth-taulukosta, yksikkö metri -> cm)
+      let snowDepthMeters = 0;
+      if (hourly && hourly.snow_depth && hourly.time) {
+        const currentHourPrefix = current && current.time ? current.time.slice(0, 13) : "";
+        let hourIdx = currentHourPrefix
+          ? hourly.time.findIndex(t => t.startsWith(currentHourPrefix))
+          : 0;
+        if (hourIdx < 0) hourIdx = 0;
+        snowDepthMeters = hourly.snow_depth[hourIdx] ?? 0;
+      }
       const snowDepthCm = snowDepthMeters * 100;
       const depthValEl = document.getElementById("badge-depth-val");
       depthValEl.textContent = formatSnowCm(snowDepthCm);
@@ -1051,4 +1041,35 @@
       for (let i = 0; i < snowArr.length; i++) {
         const val = snowArr[i] || 0;
         totalSnowCm += val;
-        if (val > maxSnowDay)
+        if (val > maxSnowDay) {
+          maxSnowDay = val;
+          snowiestIdx = i;
+        }
+      }
+      const snowSumValEl = document.getElementById("badge-snowsum-val");
+      snowSumValEl.textContent = formatSnowCm(totalSnowCm);
+      snowSumValEl.className = `stat-val ${totalSnowCm > 0 ? "accent-val" : ""}`;
+
+      if (totalSnowCm > 0) {
+        const snowDate = formatDateFi(daily.time[snowiestIdx], snowiestIdx);
+        const snowDayText = snowiestIdx <= 1 ? snowDate.label.toLowerCase() : `${snowDate.label} ${snowDate.sub}`;
+        document.getElementById("badge-snowsum-sub").textContent = `Eniten ${snowDayText}`;
+      } else {
+        document.getElementById("badge-snowsum-sub").textContent = "Ei lumisateita";
+      }
+      bindBadgeClick(document.getElementById("badge-snow-sum"), snowiestIdx);
+    }
+
+    function getRangeGradient(minT, maxT) {
+      const c1 = minT <= -10 ? "#1d4ed8" : minT <= 0 ? "#3b82f6" : minT <= 10 ? "#38bdf8" : "#f59e0b";
+      const c2 = maxT <= 0 ? "#60a5fa" : maxT <= 10 ? "#34d399" : maxT <= 18 ? "#fbbf24" : "#ef4444";
+      return `linear-gradient(90deg, ${c1}, ${c2})`;
+    }
+
+    function renderHourlyChart(hours) {
+      if (!hours || hours.length < 2) return "";
+
+      const W = 500;
+      const H = 108;
+      const padL = 26;
+      const
