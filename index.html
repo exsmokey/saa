@@ -582,12 +582,12 @@
 
     .hourly-row {
       display: grid;
-      grid-template-columns: 2.7rem 1.4rem 1fr auto auto;
+      grid-template-columns: 3.1rem 1.8rem 2.6rem 1fr;
       align-items: center;
       gap: 8px;
       padding: 6px 4px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -600,24 +600,9 @@
       color: var(--text);
     }
 
-    .hourly-desc {
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hourly-feels {
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: block;
-    }
-
     .hourly-temp {
       font-weight: 800;
       text-align: right;
-      min-width: 1.9rem;
     }
 
     .hourly-temp.above-zero {
@@ -630,11 +615,10 @@
 
     .hourly-meta {
       display: flex;
-      gap: 8px;
+      gap: 12px;
       justify-content: flex-end;
       color: var(--muted);
-      font-size: 0.78rem;
-      min-width: 5.7rem;
+      font-size: 0.8rem;
     }
 
     .hourly-empty {
@@ -675,8 +659,7 @@
         padding: 8px 6px;
       }
       .hourly-meta {
-        min-width: 5.1rem;
-        gap: 6px;
+        gap: 8px;
       }
     }
   </style>
@@ -862,7 +845,6 @@
         grouped[datePart].push({
           time: timePart,
           temp: hourly.temperature_2m[i],
-          feels: hourly.apparent_temperature ? hourly.apparent_temperature[i] : hourly.temperature_2m[i],
           code: hourly.weather_code[i],
           precip: hourly.precipitation[i],
           snow: hourly.snowfall ? hourly.snowfall[i] : 0,
@@ -934,7 +916,6 @@
       const daily = data.daily;
       if (!daily || !daily.time) return;
 
-      // 1. Alin lämpötila
       let minTemp = daily.temperature_2m_min[0];
       let minIdx = 0;
       for (let i = 1; i < daily.temperature_2m_min.length; i++) {
@@ -951,7 +932,6 @@
       document.getElementById("badge-min-sub").textContent = minSub;
       bindBadgeClick(document.getElementById("badge-min-temp"), minIdx);
 
-      // 2. Suurin vuorokausisade
       let maxPrecip = daily.precipitation_sum[0] || 0;
       let rainIdx = 0;
       for (let i = 1; i < daily.precipitation_sum.length; i++) {
@@ -1069,18 +1049,11 @@
         const tempClass = h.temp > 0 ? "above-zero" : "below-zero";
         const precip = (h.precip ?? 0).toFixed(1).replace(".", ",");
         const wind = Math.round(h.wind ?? 0);
-        const feelsText = Math.round(h.feels) !== Math.round(h.temp)
-          ? `<span class="hourly-feels">Tuntuu ${formatTemp(h.feels)}</span>`
-          : "";
 
         return `
-          <div class="hourly-row">
+          <div class="hourly-row" title="${desc}">
             <span class="hourly-time">${h.time}</span>
-            <span class="weather-icon-box">${getWeatherSvg(h.code, 20)}</span>
-            <div>
-              <span class="hourly-desc">${desc}</span>
-              ${feelsText}
-            </div>
+            <span class="weather-icon-box">${getWeatherSvg(h.code, 22)}</span>
             <span class="hourly-temp ${tempClass}">${formatTemp(h.temp)}</span>
             <div class="hourly-meta">
               <span>💧 ${precip} mm</span>
@@ -1190,7 +1163,7 @@
 
     async function fetchLocationWeather(loc) {
       const card = document.getElementById(loc.id);
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max&hourly=temperature_2m,apparent_temperature,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms&timezone=Europe%2FHelsinki&forecast_days=10`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max&hourly=temperature_2m,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms&timezone=Europe%2FHelsinki&forecast_days=10`;
 
       try {
         const response = await fetch(url, { cache: "no-store" });
