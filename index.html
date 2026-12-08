@@ -17,8 +17,14 @@
       --cold: #2563eb;
       --cold-bg: #eff6ff;
       --cold-border: #bfdbfe;
+      --precip-bg: #f0f9ff;
+      --precip-border: #bae6fd;
       --row-hover: #f8fafc;
       --hourly-bg: #f8fafc;
+    }
+
+    html {
+      font-size: 17.5px;
     }
 
     * {
@@ -36,7 +42,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -66,15 +72,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .coldest-badge {
+    .stat-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: var(--cold-bg);
-      border: 1px solid var(--cold-border);
       border-radius: 8px;
       padding: 6px 12px;
       font-size: 0.875rem;
@@ -82,21 +86,35 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .coldest-badge .temp-val {
+    .coldest-badge {
+      background-color: var(--cold-bg);
+      border: 1px solid var(--cold-border);
+    }
+
+    .precip-badge {
+      background-color: var(--precip-bg);
+      border: 1px solid var(--precip-border);
+    }
+
+    .stat-badge .stat-val {
       font-weight: 700;
       font-size: 0.95rem;
     }
 
-    .coldest-badge .temp-val.below-zero {
+    .stat-badge .stat-val.below-zero {
       color: var(--cold);
     }
 
-    .coldest-badge .temp-val.above-zero {
+    .stat-badge .stat-val.above-zero {
       color: var(--warm);
     }
 
-    .coldest-badge .temp-day {
-      font-size: 0.8rem;
+    .stat-badge .stat-val.has-rain {
+      color: var(--accent);
+    }
+
+    .stat-badge .stat-day {
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -128,7 +146,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 20px;
       align-items: start;
     }
@@ -175,7 +193,7 @@
 
     .day-row {
       display: grid;
-      grid-template-columns: 102px 1fr auto auto 18px;
+      grid-template-columns: 112px 1fr auto auto 20px;
       align-items: center;
       gap: 10px;
       padding: 10px 6px;
@@ -202,7 +220,7 @@
 
     .day-date {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 400;
       color: var(--muted);
     }
@@ -247,7 +265,7 @@
 
     .temp-min {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       margin-left: 4px;
     }
 
@@ -255,10 +273,10 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      min-width: 66px;
+      min-width: 72px;
     }
 
     .chevron {
@@ -289,12 +307,12 @@
 
     .hourly-row {
       display: grid;
-      grid-template-columns: 48px 1fr auto auto;
+      grid-template-columns: 52px 1fr auto auto;
       align-items: center;
       gap: 8px;
-      padding: 5px 4px;
+      padding: 6px 4px;
       border-bottom: 1px solid #eef2f6;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -321,7 +339,7 @@
 
     .hourly-desc {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -330,7 +348,7 @@
     .hourly-temp {
       font-weight: 700;
       text-align: right;
-      min-width: 34px;
+      min-width: 36px;
     }
 
     .hourly-temp.above-zero {
@@ -346,13 +364,13 @@
       gap: 8px;
       justify-content: flex-end;
       color: var(--muted);
-      font-size: 0.78rem;
-      min-width: 98px;
+      font-size: 0.8rem;
+      min-width: 106px;
     }
 
     .hourly-empty {
       padding: 8px 4px;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: var(--muted);
       text-align: center;
     }
@@ -371,13 +389,13 @@
     footer {
       margin-top: 24px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     @media (max-width: 480px) {
       .day-row {
-        grid-template-columns: 86px 1fr auto auto 16px;
+        grid-template-columns: 94px 1fr auto auto 18px;
         gap: 6px;
         padding: 9px 2px;
       }
@@ -388,7 +406,7 @@
         padding: 6px;
       }
       .hourly-meta {
-        min-width: 86px;
+        min-width: 94px;
         gap: 6px;
       }
     }
@@ -402,9 +420,13 @@
         <p class="subtitle">Katajanokka (Helsinki) &amp; Myllykylä (Sammatti) · Klikkaa päivää nähdäksesi tuntiennusteen</p>
       </div>
       <div class="controls">
-        <div class="coldest-badge" id="sammatti-min-badge" title="Alin lämpötila Sammatin 10 päivän ennusteessa">
+        <div class="stat-badge coldest-badge" id="sammatti-min-badge" title="Alin lämpötila Sammatin 10 päivän ennusteessa">
           <span>❄️ Sammatti 10 vrk alin:</span>
-          <span class="temp-val">--°</span>
+          <span class="stat-val">--°</span>
+        </div>
+        <div class="stat-badge precip-badge" id="sammatti-precip-badge" title="Suurin vuorokausisademäärä Sammatin 10 päivän ennusteessa">
+          <span>💧 Suurin sade:</span>
+          <span class="stat-val">-- mm</span>
         </div>
         <span class="updated" id="updated-time">Haetaan tietoja...</span>
         <button id="refresh-btn" onclick="loadAllWeather()">Päivitä</button>
@@ -524,29 +546,53 @@
       rowEl.setAttribute("aria-expanded", isOpen);
     }
 
-    function updateSammattiMinBadge(daily) {
-      const badgeEl = document.getElementById("sammatti-min-badge");
-      if (!badgeEl || !daily.temperature_2m_min || daily.temperature_2m_min.length === 0) return;
+    function updateSammattiBadges(daily) {
+      const minBadgeEl = document.getElementById("sammatti-min-badge");
+      if (minBadgeEl && daily.temperature_2m_min && daily.temperature_2m_min.length > 0) {
+        let minTemp = daily.temperature_2m_min[0];
+        let minIdx = 0;
 
-      let minTemp = daily.temperature_2m_min[0];
-      let minIdx = 0;
-
-      for (let i = 1; i < daily.temperature_2m_min.length; i++) {
-        if (daily.temperature_2m_min[i] < minTemp) {
-          minTemp = daily.temperature_2m_min[i];
-          minIdx = i;
+        for (let i = 1; i < daily.temperature_2m_min.length; i++) {
+          if (daily.temperature_2m_min[i] < minTemp) {
+            minTemp = daily.temperature_2m_min[i];
+            minIdx = i;
+          }
         }
+
+        const dateInfo = formatDateFi(daily.time[minIdx], minIdx);
+        const dayText = minIdx <= 1 ? dateInfo.label.toLowerCase() : `${dateInfo.label} ${dateInfo.sub}`;
+        const tempClass = minTemp > 0 ? "above-zero" : "below-zero";
+
+        minBadgeEl.innerHTML = `
+          <span>❄️ Sammatti 10 vrk alin:</span>
+          <span class="stat-val ${tempClass}">${formatTemp(minTemp)}</span>
+          <span class="stat-day">(${dayText})</span>
+        `;
       }
 
-      const dateInfo = formatDateFi(daily.time[minIdx], minIdx);
-      const dayText = minIdx <= 1 ? dateInfo.label.toLowerCase() : `${dateInfo.label} ${dateInfo.sub}`;
-      const tempClass = minTemp > 0 ? "above-zero" : "below-zero";
+      const precipBadgeEl = document.getElementById("sammatti-precip-badge");
+      if (precipBadgeEl && daily.precipitation_sum && daily.precipitation_sum.length > 0) {
+        let maxPrecip = daily.precipitation_sum[0];
+        let maxIdx = 0;
 
-      badgeEl.innerHTML = `
-        <span>❄️ Sammatti 10 vrk alin:</span>
-        <span class="temp-val ${tempClass}">${formatTemp(minTemp)}</span>
-        <span class="temp-day">(${dayText})</span>
-      `;
+        for (let i = 1; i < daily.precipitation_sum.length; i++) {
+          if (daily.precipitation_sum[i] > maxPrecip) {
+            maxPrecip = daily.precipitation_sum[i];
+            maxIdx = i;
+          }
+        }
+
+        const dateInfo = formatDateFi(daily.time[maxIdx], maxIdx);
+        const dayText = maxIdx <= 1 ? dateInfo.label.toLowerCase() : `${dateInfo.label} ${dateInfo.sub}`;
+        const precipFormatted = maxPrecip.toFixed(1).replace(".", ",");
+        const rainClass = maxPrecip > 0 ? "has-rain" : "";
+
+        precipBadgeEl.innerHTML = `
+          <span>💧 Suurin sade:</span>
+          <span class="stat-val ${rainClass}">${precipFormatted} mm</span>
+          <span class="stat-day">(${dayText})</span>
+        `;
+      }
     }
 
     async function fetchLocationWeather(loc) {
@@ -560,7 +606,7 @@
         const hourlyByDate = groupHourlyByDate(data.hourly);
 
         if (loc.id === "card-sammatti") {
-          updateSammattiMinBadge(data.daily);
+          updateSammattiBadges(data.daily);
         }
 
         renderForecast(card, loc, data.daily, hourlyByDate);
