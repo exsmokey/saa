@@ -6,25 +6,91 @@
   <title>10 päivän sääennuste – Katajanokka & Sammatti</title>
   <style>
     :root {
-      --bg: #f3f5f8;
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
-      --text: #1e293b;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #0284c7;
       --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
       --warm: #dc2626;
       --cold: #2563eb;
-      --cold-bg: #eff6ff;
-      --cold-border: #bfdbfe;
-      --precip-bg: #f0f9ff;
-      --precip-border: #bae6fd;
-      --row-hover: #f8fafc;
-      --hourly-bg: #f8fafc;
+      --track-bg: #e2e8f0;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --badge-cold-bg: #eff6ff;
+      --badge-cold-border: #bfdbfe;
+      --badge-rain-bg: #f0f9ff;
+      --badge-rain-border: #bae6fd;
+      --badge-snow-bg: #f5f3ff;
+      --badge-snow-border: #ddd6fe;
+      --badge-depth-bg: #ecfeff;
+      --badge-depth-border: #a5f3fc;
+      --chart-grid: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card-bg: #111827;
+        --surface-2: #162032;
+        --surface-3: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --warm: #f87171;
+        --cold: #60a5fa;
+        --track-bg: #1e293b;
+        --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+        --badge-cold-bg: rgba(37, 99, 235, 0.16);
+        --badge-cold-border: rgba(96, 165, 250, 0.35);
+        --badge-rain-bg: rgba(2, 132, 199, 0.16);
+        --badge-rain-border: rgba(56, 189, 248, 0.35);
+        --badge-snow-bg: rgba(124, 58, 237, 0.16);
+        --badge-snow-border: rgba(167, 139, 250, 0.35);
+        --badge-depth-bg: rgba(8, 145, 178, 0.16);
+        --badge-depth-border: rgba(34, 211, 238, 0.35);
+        --chart-grid: #1e293b;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card-bg: #111827;
+      --surface-2: #162032;
+      --surface-3: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --warm: #f87171;
+      --cold: #60a5fa;
+      --track-bg: #1e293b;
+      --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+      --badge-cold-bg: rgba(37, 99, 235, 0.16);
+      --badge-cold-border: rgba(96, 165, 250, 0.35);
+      --badge-rain-bg: rgba(2, 132, 199, 0.16);
+      --badge-rain-border: rgba(56, 189, 248, 0.35);
+      --badge-snow-bg: rgba(124, 58, 237, 0.16);
+      --badge-snow-border: rgba(167, 139, 250, 0.35);
+      --badge-depth-bg: rgba(8, 145, 178, 0.16);
+      --badge-depth-border: rgba(34, 211, 238, 0.35);
+      --chart-grid: #1e293b;
     }
 
     html {
       font-size: 17.5px;
+      scroll-behavior: smooth;
     }
 
     * {
@@ -38,144 +104,326 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
+    /* Ylätunniste */
     header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     h1 {
       font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .controls {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
 
-    .stat-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.875rem;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .coldest-badge {
-      background-color: var(--cold-bg);
-      border: 1px solid var(--cold-border);
-    }
-
-    .precip-badge {
-      background-color: var(--precip-bg);
-      border: 1px solid var(--precip-border);
-    }
-
-    .stat-badge .stat-val {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .stat-badge .stat-val.below-zero {
-      color: var(--cold);
-    }
-
-    .stat-badge .stat-val.above-zero {
-      color: var(--warm);
-    }
-
-    .stat-badge .stat-val.has-rain {
-      color: var(--accent);
-    }
-
-    .stat-badge .stat-day {
+    .updated {
       font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .updated {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    button {
+    .btn {
       background-color: var(--accent);
-      color: #fff;
+      color: #ffffff;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 8px 14px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    button:hover {
+    :root[data-theme="dark"] .btn {
+      color: #0b1120;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn {
+        color: #0b1120;
+      }
+    }
+
+    .btn:hover {
       background-color: var(--accent-hover);
     }
 
-    button:disabled {
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
+    .btn-ghost {
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-3);
+    }
+
+    /* Klikattavat Sammatin nostot */
+    .badges-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      text-align: left;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .stat-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-badge:active {
+      transform: translateY(0);
+    }
+
+    .coldest-badge {
+      background-color: var(--badge-cold-bg);
+      border: 1px solid var(--badge-cold-border);
+    }
+
+    .precip-badge {
+      background-color: var(--badge-rain-bg);
+      border: 1px solid var(--badge-rain-border);
+    }
+
+    .snowsum-badge {
+      background-color: var(--badge-snow-bg);
+      border: 1px solid var(--badge-snow-border);
+    }
+
+    .snowdepth-badge {
+      background-color: var(--badge-depth-bg);
+      border: 1px solid var(--badge-depth-border);
+    }
+
+    .badge-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .badge-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .badge-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-val {
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .stat-val.below-zero {
+      color: var(--cold);
+    }
+
+    .stat-val.above-zero {
+      color: var(--warm);
+    }
+
+    .stat-val.accent-val {
+      color: var(--accent);
+    }
+
+    .badge-jump {
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    /* Mobiilin pikavälilehdet */
+    .mobile-tabs {
+      display: none;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .tab-btn.active {
+      color: #0b1120;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .tab-btn.active {
+        color: #0b1120;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-tabs {
+        display: flex;
+      }
+      .grid[data-mobile-view="katajanokka"] #card-sammatti {
+        display: none;
+      }
+      .grid[data-mobile-view="sammatti"] #card-katajanokka {
+        display: none;
+      }
+    }
+
+    /* Korttiruudukko */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
     .card-header h2 {
       font-size: 1.2rem;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
 
-    .coords {
-      font-size: 0.8rem;
+    .card-meta {
+      font-size: 0.78rem;
       color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-now {
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .now-temp {
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
     }
 
     .forecast-list {
@@ -185,102 +433,133 @@
 
     .day-wrapper {
       border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background-color 0.25s ease;
     }
 
     .day-wrapper:last-child {
       border-bottom: none;
     }
 
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 var(--accent); background-color: var(--accent-soft); }
+      70% { box-shadow: 0 0 0 6px transparent; background-color: var(--accent-soft); }
+      100% { box-shadow: 0 0 0 0 transparent; background-color: transparent; }
+    }
+
+    .day-wrapper.highlight-flash {
+      animation: pulseHighlight 1.6s ease-out;
+    }
+
     .day-row {
       display: grid;
-      grid-template-columns: 112px 1fr auto auto 20px;
+      grid-template-columns: 98px 34px minmax(96px, 1.3fr) 74px 16px;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       user-select: none;
-      border-radius: 6px;
+      border-radius: 8px;
       transition: background-color 0.12s ease;
     }
 
     .day-row:hover {
-      background-color: var(--row-hover);
+      background-color: var(--surface-2);
     }
 
     .day-wrapper.open .day-row {
-      background-color: var(--row-hover);
+      background-color: var(--surface-2);
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
 
     .day-name {
-      font-weight: 600;
+      font-weight: 700;
+      display: block;
+      line-height: 1.25;
     }
 
     .day-date {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 400;
       color: var(--muted);
     }
 
-    .weather-info {
+    .weather-icon-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
     }
 
-    .weather-icon {
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-
-    .weather-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .temps {
-      text-align: right;
+    /* Lämpötilapalkki (Range Bar) */
+    .temp-range-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
     }
 
-    .temp-max {
-      font-weight: 700;
+    .range-min {
+      width: 30px;
+      text-align: right;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .temp-max.above-zero {
+    .range-max {
+      width: 30px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .range-max.above-zero {
       color: var(--warm);
     }
 
-    .temp-max.below-zero {
+    .range-max.below-zero {
       color: var(--cold);
     }
 
-    .temp-min {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-left: 4px;
+    .range-track {
+      flex: 1;
+      height: 6px;
+      background-color: var(--track-bg);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      min-width: 36px;
+    }
+
+    .range-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
     }
 
     .details {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      min-width: 72px;
+      line-height: 1.3;
+    }
+
+    .details .snow-tag {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .chevron {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
       text-align: center;
       transition: transform 0.2s ease;
@@ -291,28 +570,52 @@
       color: var(--accent);
     }
 
-    /* Tuntiennuste */
+    /* Tuntiennuste + kaavio */
     .hourly-panel {
       display: none;
-      background-color: var(--hourly-bg);
-      border-top: 1px dashed var(--border);
-      padding: 6px 10px 10px;
+      background-color: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 10px 10px 12px;
       margin-bottom: 6px;
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 10px 10px;
     }
 
     .day-wrapper.open .hourly-panel {
       display: block;
     }
 
+    .chart-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 8px 4px;
+      margin-bottom: 10px;
+    }
+
+    .chart-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      padding: 0 4px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
     .hourly-row {
       display: grid;
-      grid-template-columns: 52px 1fr auto auto;
+      grid-template-columns: 48px 26px 1fr auto auto;
       align-items: center;
       gap: 8px;
       padding: 6px 4px;
-      border-bottom: 1px solid #eef2f6;
-      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -321,34 +624,28 @@
     }
 
     .hourly-time {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
-    .hourly-weather {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .hourly-icon {
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
     .hourly-desc {
-      color: var(--muted);
-      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .hourly-feels {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
     .hourly-temp {
-      font-weight: 700;
+      font-weight: 800;
       text-align: right;
-      min-width: 36px;
+      min-width: 34px;
     }
 
     .hourly-temp.above-zero {
@@ -364,22 +661,22 @@
       gap: 8px;
       justify-content: flex-end;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       min-width: 106px;
     }
 
     .hourly-empty {
       padding: 8px 4px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       text-align: center;
     }
 
     .status {
-      padding: 24px;
+      padding: 28px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .error {
@@ -387,26 +684,26 @@
     }
 
     footer {
-      margin-top: 24px;
+      margin-top: 28px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     @media (max-width: 480px) {
-      .day-row {
-        grid-template-columns: 94px 1fr auto auto 18px;
-        gap: 6px;
-        padding: 9px 2px;
+      .card {
+        padding: 16px 12px;
       }
-      .weather-desc {
-        display: none;
+      .day-row {
+        grid-template-columns: 82px 28px 1fr 68px 14px;
+        gap: 6px;
+        padding: 9px 4px;
       }
       .hourly-panel {
-        padding: 6px;
+        padding: 8px 6px;
       }
       .hourly-meta {
-        min-width: 94px;
+        min-width: 92px;
         gap: 6px;
       }
     }
@@ -415,44 +712,97 @@
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>10 päivän sääennuste</h1>
-        <p class="subtitle">Katajanokka (Helsinki) &amp; Myllykylä (Sammatti) · Klikkaa päivää nähdäksesi tuntiennusteen</p>
+      <div class="header-top">
+        <div>
+          <h1>10 päivän sääennuste</h1>
+          <p class="subtitle">Katajanokka (Helsinki) &amp; Myllykylä (Sammatti)</p>
+        </div>
+        <div class="header-actions">
+          <span class="updated" id="updated-time">Haetaan tietoja...</span>
+          <button class="btn btn-ghost" id="theme-btn" onclick="toggleTheme()" title="Vaihda vaalea / tumma teema" aria-label="Vaihda teema">🌓</button>
+          <button class="btn" id="refresh-btn" onclick="loadAllWeather()">Päivitä</button>
+        </div>
       </div>
-      <div class="controls">
-        <div class="stat-badge coldest-badge" id="sammatti-min-badge" title="Alin lämpötila Sammatin 10 päivän ennusteessa">
-          <span>❄️ Sammatti 10 vrk alin:</span>
-          <span class="stat-val">--°</span>
+
+      <!-- Klikattavat Sammatin nostot -->
+      <div class="badges-bar" id="sammatti-badges">
+        <div class="stat-badge coldest-badge" id="badge-min-temp" role="button" tabindex="0" title="Klikkaa avataksesi kylmimmän päivän tuntiennusteen">
+          <div class="badge-left">
+            <span class="badge-label">❄️ Sammatti 10 vrk alin</span>
+            <span class="badge-sub" id="badge-min-sub">Ladataan...</span>
+          </div>
+          <div class="badge-right">
+            <span class="stat-val" id="badge-min-val">--°</span>
+            <span class="badge-jump">↗</span>
+          </div>
         </div>
-        <div class="stat-badge precip-badge" id="sammatti-precip-badge" title="Suurin vuorokausisademäärä Sammatin 10 päivän ennusteessa">
-          <span>💧 Suurin sade:</span>
-          <span class="stat-val">-- mm</span>
+
+        <div class="stat-badge precip-badge" id="badge-max-rain" role="button" tabindex="0" title="Klikkaa avataksesi sateisimman päivän tuntiennusteen">
+          <div class="badge-left">
+            <span class="badge-label">💧 Sammatti suurin sade</span>
+            <span class="badge-sub" id="badge-rain-sub">Ladataan...</span>
+          </div>
+          <div class="badge-right">
+            <span class="stat-val" id="badge-rain-val">-- mm</span>
+            <span class="badge-jump">↗</span>
+          </div>
         </div>
-        <span class="updated" id="updated-time">Haetaan tietoja...</span>
-        <button id="refresh-btn" onclick="loadAllWeather()">Päivitä</button>
+
+        <div class="stat-badge snowdepth-badge" id="badge-snow-depth" role="button" tabindex="0" title="Klikkaa avataksesi tämän päivän tuntiennusteen">
+          <div class="badge-left">
+            <span class="badge-label">📏 Sammatti lumen syvyys</span>
+            <span class="badge-sub" id="badge-depth-sub">Nyt maassa</span>
+          </div>
+          <div class="badge-right">
+            <span class="stat-val" id="badge-depth-val">-- cm</span>
+            <span class="badge-jump">↗</span>
+          </div>
+        </div>
+
+        <div class="stat-badge snowsum-badge" id="badge-snow-sum" role="button" tabindex="0" title="Klikkaa avataksesi lumisimman päivän tuntiennusteen">
+          <div class="badge-left">
+            <span class="badge-label">🌨️ 10 vrk lumikertymä</span>
+            <span class="badge-sub" id="badge-snowsum-sub">Ladataan...</span>
+          </div>
+          <div class="badge-right">
+            <span class="stat-val" id="badge-snowsum-val">-- cm</span>
+            <span class="badge-jump">↗</span>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main class="grid" id="weather-grid">
+    <!-- Mobiilin pikavälilehdet -->
+    <nav class="mobile-tabs" aria-label="Paikkakuntavalinta">
+      <button class="tab-btn active" data-tab="katajanokka" onclick="setMobileTab('katajanokka')">Katajanokka</button>
+      <button class="tab-btn" data-tab="sammatti" onclick="setMobileTab('sammatti')">Sammatti</button>
+      <button class="tab-btn" data-tab="both" onclick="setMobileTab('both')">Molemmat</button>
+    </nav>
+
+    <main class="grid" id="weather-grid" data-mobile-view="katajanokka">
       <section class="card" id="card-katajanokka">
         <div class="card-header">
-          <h2>Katajanokka, Helsinki</h2>
-          <span class="coords">60.167°N, 24.968°E</span>
+          <div>
+            <h2>Katajanokka, Helsinki</h2>
+            <p class="card-meta">60.167°N, 24.968°E</p>
+          </div>
         </div>
         <div class="status">Ladataan ennustetta...</div>
       </section>
 
       <section class="card" id="card-sammatti">
         <div class="card-header">
-          <h2>Myllykylä, Sammatti</h2>
-          <span class="coords">60.334°N, 23.785°E</span>
+          <div>
+            <h2>Myllykylä, Sammatti</h2>
+            <p class="card-meta">60.334°N, 23.785°E</p>
+          </div>
         </div>
         <div class="status">Ladataan ennustetta...</div>
       </section>
     </main>
 
     <footer>
-      Säätiedot: Open-Meteo.com (MET Norway / DWD / ECMWF)
+      Säätiedot: Open-Meteo.com (MET Norway / DWD / ECMWF) · Klikkaa päivää nähdäksesi tuntikaavion
     </footer>
   </div>
 
@@ -460,12 +810,14 @@
     const LOCATIONS = [
       {
         id: "card-katajanokka",
+        key: "katajanokka",
         name: "Katajanokka, Helsinki",
         lat: 60.167,
         lon: 24.968
       },
       {
         id: "card-sammatti",
+        key: "sammatti",
         name: "Myllykylä, Sammatti",
         lat: 60.334,
         lon: 23.785
@@ -473,44 +825,83 @@
     ];
 
     const WEEKDAYS = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
+    let weatherStore = {};
 
-    function getWeatherInfo(code) {
+    /* Yhtenäiset SVG-sääikonit */
+    function getWeatherSvg(code, size = 26) {
+      const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+
+      // Selkeä
+      if (code === 0) {
+        return `<svg ${s} stroke="#f59e0b"><circle cx="12" cy="12" r="4.5" fill="#fbbf24" fill-opacity="0.35"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`;
+      }
+      // Enimmäkseen selkeä / puolipilvinen
+      if (code === 1 || code === 2) {
+        return `<svg ${s}><circle cx="9.5" cy="9.5" r="3.5" stroke="#f59e0b" fill="#fbbf24" fill-opacity="0.35"/><path d="M9.5 3.5V5M4.5 9.5H3M6 6L4.9 4.9M13 6l1.1-1.1" stroke="#f59e0b"/><path d="M8.5 19h8.2a3.3 3.3 0 0 0 .4-6.58A4.8 4.8 0 0 0 7.7 11.2 3.8 3.8 0 0 0 8.5 19Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.25"/></svg>`;
+      }
+      // Pilvinen
+      if (code === 3) {
+        return `<svg ${s} stroke="#64748b"><path d="M7.5 18.5h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.8 9.2 4.5 4.5 0 0 0 7.5 18.5Z" fill="#94a3b8" fill-opacity="0.28"/></svg>`;
+      }
+      // Sumu
+      if (code === 45 || code === 48) {
+        return `<svg ${s} stroke="#64748b"><path d="M4 9h16M3 13h18M5 17h14"/></svg>`;
+      }
+      // Ukkonen
+      if (code >= 95) {
+        return `<svg ${s}><path d="M7 15.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 6.8 4.2 4.2 0 0 0 7 15.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.25"/><path d="M13 12.5l-2.5 4.5h3L11.5 21" stroke="#f59e0b"/></svg>`;
+      }
+      // Lumisade
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+        return `<svg ${s}><path d="M7 14.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 5.8 4.2 4.2 0 0 0 7 14.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.2"/><path d="M9 17.5v3M7.7 18.3l2.6 1.4M10.3 18.3l-2.6 1.4M15 17.5v3M13.7 18.3l2.6 1.4M16.3 18.3l-2.6 1.4" stroke="#38bdf8"/></svg>`;
+      }
+      // Vesisade / tihku / kuurot
+      return `<svg ${s}><path d="M7 14.5h9.5a3.8 3.8 0 0 0 .4-7.58A5.2 5.2 0 0 0 6.7 5.8 4.2 4.2 0 0 0 7 14.5Z" stroke="#64748b" fill="#94a3b8" fill-opacity="0.22"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3" stroke="#0284c7"/></svg>`;
+    }
+
+    function getWeatherText(code) {
       const map = {
-        0:  { icon: "☀️", text: "Selkeää" },
-        1:  { icon: "🌤️", text: "Enimmäkseen selkeää" },
-        2:  { icon: "⛅", text: "Puolipilvistä" },
-        3:  { icon: "☁️", text: "Pilvistä" },
-        45: { icon: "🌫️", text: "Sumua" },
-        48: { icon: "🌫️", text: "Huurteista sumua" },
-        51: { icon: "🌦️", text: "Kevyttä tihkua" },
-        53: { icon: "🌦️", text: "Tihkusadetta" },
-        55: { icon: "🌧️", text: "Tiheää tihkua" },
-        56: { icon: "🌧️", text: "Jäätävää tihkua" },
-        57: { icon: "🌧️", text: "Jäätävää tihkua" },
-        61: { icon: "🌦️", text: "Heikkoa vesisadetta" },
-        63: { icon: "🌧️", text: "Vesisadetta" },
-        65: { icon: "🌧️", text: "Voimakasta vesisadetta" },
-        66: { icon: "🌧️", text: "Jäätävää sadetta" },
-        67: { icon: "🌧️", text: "Voimakasta jäätävää sadetta" },
-        71: { icon: "🌨️", text: "Heikkoa lumisadetta" },
-        73: { icon: "❄️", text: "Lumisadetta" },
-        75: { icon: "❄️", text: "Runsasta lumisadetta" },
-        77: { icon: "❄️", text: "Lumijyväsiä" },
-        80: { icon: "🌦️", text: "Heikkoja sadekuuroja" },
-        81: { icon: "🌧️", text: "Sadekuuroja" },
-        82: { icon: "⛈️", text: "Voimakkaita sadekuuroja" },
-        85: { icon: "🌨️", text: "Heikkoja lumikuuroja" },
-        86: { icon: "❄️", text: "Lumikuuroja" },
-        95: { icon: "⛈️", text: "Ukkosta" },
-        96: { icon: "⛈️", text: "Ukkosta ja rakeita" },
-        99: { icon: "⛈️", text: "Voimakasta ukkosta" }
+        0: "Selkeää",
+        1: "Enimmäkseen selkeää",
+        2: "Puolipilvistä",
+        3: "Pilvistä",
+        45: "Sumua",
+        48: "Huurteista sumua",
+        51: "Kevyttä tihkua",
+        53: "Tihkusadetta",
+        55: "Tiheää tihkua",
+        56: "Jäätävää tihkua",
+        57: "Jäätävää tihkua",
+        61: "Heikkoa vesisadetta",
+        63: "Vesisadetta",
+        65: "Voimakasta vesisadetta",
+        66: "Jäätävää sadetta",
+        67: "Voimakasta jäätävää sadetta",
+        71: "Heikkoa lumisadetta",
+        73: "Lumisadetta",
+        75: "Runsasta lumisadetta",
+        77: "Lumijyväsiä",
+        80: "Heikkoja sadekuuroja",
+        81: "Sadekuuroja",
+        82: "Voimakkaita sadekuuroja",
+        85: "Heikkoja lumikuuroja",
+        86: "Lumikuuroja",
+        95: "Ukkosta",
+        96: "Ukkosta ja rakeita",
+        99: "Voimakasta ukkosta"
       };
-      return map[code] || { icon: "🌡️", text: "Vaihtelevaa" };
+      return map[code] || "Vaihtelevaa";
     }
 
     function formatTemp(value) {
       const rounded = Math.round(value);
       return (rounded === 0 ? 0 : rounded) + "°";
+    }
+
+    function formatSnowCm(cm) {
+      if (!cm || cm <= 0) return "0 cm";
+      if (cm < 1) return "< 1 cm";
+      return `${Math.round(cm)} cm`;
     }
 
     function formatDateFi(dateStr, index) {
@@ -532,195 +923,132 @@
         grouped[datePart].push({
           time: timePart,
           temp: hourly.temperature_2m[i],
+          feels: hourly.apparent_temperature ? hourly.apparent_temperature[i] : hourly.temperature_2m[i],
           code: hourly.weather_code[i],
           precip: hourly.precipitation[i],
+          snow: hourly.snowfall ? hourly.snowfall[i] : 0,
           wind: hourly.wind_speed_10m[i]
         });
       }
       return grouped;
     }
 
+    /* Teeman vaihto */
+    function toggleTheme() {
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (!current) {
+        root.setAttribute("data-theme", prefersDark ? "light" : "dark");
+      } else {
+        root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+      }
+    }
+
+    /* Mobiilin pikavälilehdet */
+    function setMobileTab(tabKey) {
+      const grid = document.getElementById("weather-grid");
+      grid.setAttribute("data-mobile-view", tabKey);
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
+      });
+    }
+
+    /* Päivän avaus / sulku */
     function toggleDay(rowEl) {
       const wrapper = rowEl.closest(".day-wrapper");
       const isOpen = wrapper.classList.toggle("open");
       rowEl.setAttribute("aria-expanded", isOpen);
     }
 
-    function updateSammattiBadges(daily) {
-      const minBadgeEl = document.getElementById("sammatti-min-badge");
-      if (minBadgeEl && daily.temperature_2m_min && daily.temperature_2m_min.length > 0) {
-        let minTemp = daily.temperature_2m_min[0];
-        let minIdx = 0;
+    /* Klikattava siirtymä Sammatin tiettyyn päivään */
+    function jumpToSammattiDay(dayIndex) {
+      const grid = document.getElementById("weather-grid");
+      if (grid.getAttribute("data-mobile-view") === "katajanokka") {
+        setMobileTab("sammatti");
+      }
 
-        for (let i = 1; i < daily.temperature_2m_min.length; i++) {
-          if (daily.temperature_2m_min[i] < minTemp) {
-            minTemp = daily.temperature_2m_min[i];
-            minIdx = i;
-          }
+      const targetWrapper = document.querySelector(`#card-sammatti .day-wrapper[data-day-index="${dayIndex}"]`);
+      if (!targetWrapper) return;
+
+      const row = targetWrapper.querySelector(".day-row");
+      if (!targetWrapper.classList.contains("open")) {
+        targetWrapper.classList.add("open");
+        if (row) row.setAttribute("aria-expanded", "true");
+      }
+
+      targetWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetWrapper.classList.remove("highlight-flash");
+      void targetWrapper.offsetWidth;
+      targetWrapper.classList.add("highlight-flash");
+    }
+
+    function bindBadgeClick(el, dayIndex) {
+      el.onclick = () => jumpToSammattiDay(dayIndex);
+      el.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jumpToSammattiDay(dayIndex);
         }
+      };
+    }
 
-        const dateInfo = formatDateFi(daily.time[minIdx], minIdx);
-        const dayText = minIdx <= 1 ? dateInfo.label.toLowerCase() : `${dateInfo.label} ${dateInfo.sub}`;
-        const tempClass = minTemp > 0 ? "above-zero" : "below-zero";
+    function updateSammattiBadges(data) {
+      const daily = data.daily;
+      const current = data.current;
+      if (!daily || !daily.time) return;
 
-        minBadgeEl.innerHTML = `
-          <span>❄️ Sammatti 10 vrk alin:</span>
-          <span class="stat-val ${tempClass}">${formatTemp(minTemp)}</span>
-          <span class="stat-day">(${dayText})</span>
-        `;
-      }
-
-      const precipBadgeEl = document.getElementById("sammatti-precip-badge");
-      if (precipBadgeEl && daily.precipitation_sum && daily.precipitation_sum.length > 0) {
-        let maxPrecip = daily.precipitation_sum[0];
-        let maxIdx = 0;
-
-        for (let i = 1; i < daily.precipitation_sum.length; i++) {
-          if (daily.precipitation_sum[i] > maxPrecip) {
-            maxPrecip = daily.precipitation_sum[i];
-            maxIdx = i;
-          }
+      // 1. Alin lämpötila
+      let minTemp = daily.temperature_2m_min[0];
+      let minIdx = 0;
+      for (let i = 1; i < daily.temperature_2m_min.length; i++) {
+        if (daily.temperature_2m_min[i] < minTemp) {
+          minTemp = daily.temperature_2m_min[i];
+          minIdx = i;
         }
-
-        const dateInfo = formatDateFi(daily.time[maxIdx], maxIdx);
-        const dayText = maxIdx <= 1 ? dateInfo.label.toLowerCase() : `${dateInfo.label} ${dateInfo.sub}`;
-        const precipFormatted = maxPrecip.toFixed(1).replace(".", ",");
-        const rainClass = maxPrecip > 0 ? "has-rain" : "";
-
-        precipBadgeEl.innerHTML = `
-          <span>💧 Suurin sade:</span>
-          <span class="stat-val ${rainClass}">${precipFormatted} mm</span>
-          <span class="stat-day">(${dayText})</span>
-        `;
       }
-    }
+      const minDate = formatDateFi(daily.time[minIdx], minIdx);
+      const minSub = minIdx <= 1 ? minDate.label : `${minDate.label} ${minDate.sub}`;
+      const minValEl = document.getElementById("badge-min-val");
+      minValEl.textContent = formatTemp(minTemp);
+      minValEl.className = `stat-val ${minTemp > 0 ? "above-zero" : "below-zero"}`;
+      document.getElementById("badge-min-sub").textContent = minSub;
+      bindBadgeClick(document.getElementById("badge-min-temp"), minIdx);
 
-    async function fetchLocationWeather(loc) {
-      const card = document.getElementById(loc.id);
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&hourly=temperature_2m,weather_code,precipitation,wind_speed_10m&wind_speed_unit=ms&timezone=Europe%2FHelsinki&forecast_days=10`;
-
-      try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("Verkkovirhe");
-        const data = await response.json();
-        const hourlyByDate = groupHourlyByDate(data.hourly);
-
-        if (loc.id === "card-sammatti") {
-          updateSammattiBadges(data.daily);
+      // 2. Suurin vuorokausisade
+      let maxPrecip = daily.precipitation_sum[0];
+      let rainIdx = 0;
+      for (let i = 1; i < daily.precipitation_sum.length; i++) {
+        if (daily.precipitation_sum[i] > maxPrecip) {
+          maxPrecip = daily.precipitation_sum[i];
+          rainIdx = i;
         }
-
-        renderForecast(card, loc, data.daily, hourlyByDate);
-      } catch (err) {
-        card.innerHTML = `
-          <div class="card-header">
-            <h2>${loc.name}</h2>
-            <span class="coords">${loc.lat.toFixed(3)}°N, ${loc.lon.toFixed(3)}°E</span>
-          </div>
-          <div class="status error">Säätietojen haku epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.</div>
-        `;
       }
-    }
+      const rainDate = formatDateFi(daily.time[rainIdx], rainIdx);
+      const rainSub = rainIdx <= 1 ? rainDate.label : `${rainDate.label} ${rainDate.sub}`;
+      const rainValEl = document.getElementById("badge-rain-val");
+      rainValEl.textContent = `${maxPrecip.toFixed(1).replace(".", ",")} mm`;
+      rainValEl.className = `stat-val ${maxPrecip > 0 ? "accent-val" : ""}`;
+      document.getElementById("badge-rain-sub").textContent = maxPrecip > 0 ? rainSub : "Poutajakso";
+      bindBadgeClick(document.getElementById("badge-max-rain"), rainIdx);
 
-    function renderHourlyRows(hours, isToday) {
-      const currentHour = new Date().getHours();
-      const visibleHours = isToday
-        ? hours.filter(h => parseInt(h.time.split(":")[0], 10) >= currentHour)
-        : hours;
+      // 3. Lumen syvyys nyt (Open-Meteo palauttaa metreissä -> * 100 = cm)
+      const snowDepthMeters = current && typeof current.snow_depth === "number" ? current.snow_depth : 0;
+      const snowDepthCm = snowDepthMeters * 100;
+      const depthValEl = document.getElementById("badge-depth-val");
+      depthValEl.textContent = formatSnowCm(snowDepthCm);
+      depthValEl.className = `stat-val ${snowDepthCm > 0 ? "accent-val" : ""}`;
+      document.getElementById("badge-depth-sub").textContent = snowDepthCm > 0 ? "Nyt maassa" : "Lumeton maa";
+      bindBadgeClick(document.getElementById("badge-snow-depth"), 0);
 
-      if (visibleHours.length === 0) {
-        return `<div class="hourly-empty">Ei jäljellä olevia tunteja tälle päivälle.</div>`;
-      }
-
-      return visibleHours.map(h => {
-        const weather = getWeatherInfo(h.code);
-        const tempClass = h.temp > 0 ? "above-zero" : "below-zero";
-        const precip = (h.precip ?? 0).toFixed(1).replace(".", ",");
-        const wind = Math.round(h.wind ?? 0);
-
-        return `
-          <div class="hourly-row">
-            <span class="hourly-time">${h.time}</span>
-            <div class="hourly-weather" title="${weather.text}">
-              <span class="hourly-icon">${weather.icon}</span>
-              <span class="hourly-desc">${weather.text}</span>
-            </div>
-            <span class="hourly-temp ${tempClass}">${formatTemp(h.temp)}</span>
-            <div class="hourly-meta">
-              <span>💧 ${precip} mm</span>
-              <span>💨 ${wind} m/s</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderForecast(card, loc, daily, hourlyByDate) {
-      let daysHtml = "";
-
-      for (let i = 0; i < daily.time.length; i++) {
-        const dateStr = daily.time[i];
-        const dateInfo = formatDateFi(dateStr, i);
-        const weather = getWeatherInfo(daily.weather_code[i]);
-        const maxTemp = daily.temperature_2m_max[i];
-        const minTemp = daily.temperature_2m_min[i];
-        const precip = daily.precipitation_sum[i].toFixed(1).replace(".", ",");
-        const wind = Math.round(daily.wind_speed_10m_max[i]);
-        const tempClass = maxTemp > 0 ? "above-zero" : "below-zero";
-        const hours = hourlyByDate[dateStr] || [];
-
-        daysHtml += `
-          <div class="day-wrapper">
-            <div class="day-row" onclick="toggleDay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDay(this);}" role="button" tabindex="0" aria-expanded="false">
-              <div>
-                <span class="day-name">${dateInfo.label}</span>
-                <span class="day-date">${dateInfo.sub}</span>
-              </div>
-              <div class="weather-info" title="${weather.text}">
-                <span class="weather-icon">${weather.icon}</span>
-                <span class="weather-desc">${weather.text}</span>
-              </div>
-              <div class="temps">
-                <span class="temp-max ${tempClass}">${formatTemp(maxTemp)}</span>
-                <span class="temp-min">/ ${formatTemp(minTemp)}</span>
-              </div>
-              <div class="details">
-                <span>💧 ${precip} mm</span>
-                <span>💨 ${wind} m/s</span>
-              </div>
-              <span class="chevron">▼</span>
-            </div>
-            <div class="hourly-panel">
-              ${renderHourlyRows(hours, i === 0)}
-            </div>
-          </div>
-        `;
-      }
-
-      card.innerHTML = `
-        <div class="card-header">
-          <h2>${loc.name}</h2>
-          <span class="coords">${loc.lat.toFixed(3)}°N, ${loc.lon.toFixed(3)}°E</span>
-        </div>
-        <div class="forecast-list">
-          ${daysHtml}
-        </div>
-      `;
-    }
-
-    async function loadAllWeather() {
-      const btn = document.getElementById("refresh-btn");
-      const updatedEl = document.getElementById("updated-time");
-      btn.disabled = true;
-
-      await Promise.all(LOCATIONS.map(fetchLocationWeather));
-
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
-      updatedEl.textContent = `Päivitetty klo ${timeStr}`;
-      btn.disabled = false;
-    }
-
-    loadAllWeather();
-  </script>
-</body>
-</html>
+      // 4. 10 vrk lumikertymä yhteensä (snowfall_sum on cm)
+      const snowArr = daily.snowfall_sum || [];
+      let totalSnowCm = 0;
+      let snowiestIdx = 0;
+      let maxSnowDay = 0;
+      for (let i = 0; i < snowArr.length; i++) {
+        const val = snowArr[i] || 0;
+        totalSnowCm += val;
+        if (val > maxSnowDay)
