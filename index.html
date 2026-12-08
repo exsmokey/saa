@@ -27,8 +27,6 @@
       --badge-rain-border: #bae6fd;
       --badge-snow-bg: #f5f3ff;
       --badge-snow-border: #ddd6fe;
-      --badge-depth-bg: #ecfeff;
-      --badge-depth-border: #a5f3fc;
       --chart-grid: #e2e8f0;
     }
 
@@ -55,8 +53,6 @@
         --badge-rain-border: rgba(56, 189, 248, 0.35);
         --badge-snow-bg: rgba(124, 58, 237, 0.16);
         --badge-snow-border: rgba(167, 139, 250, 0.35);
-        --badge-depth-bg: rgba(8, 145, 178, 0.16);
-        --badge-depth-border: rgba(34, 211, 238, 0.35);
         --chart-grid: #1e293b;
       }
     }
@@ -83,8 +79,6 @@
       --badge-rain-border: rgba(56, 189, 248, 0.35);
       --badge-snow-bg: rgba(124, 58, 237, 0.16);
       --badge-snow-border: rgba(167, 139, 250, 0.35);
-      --badge-depth-bg: rgba(8, 145, 178, 0.16);
-      --badge-depth-border: rgba(34, 211, 238, 0.35);
       --chart-grid: #1e293b;
     }
 
@@ -203,7 +197,7 @@
 
     .badges-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
     }
 
@@ -245,11 +239,6 @@
     .snowsum-badge {
       background-color: var(--badge-snow-bg);
       border: 1px solid var(--badge-snow-border);
-    }
-
-    .snowdepth-badge {
-      background-color: var(--badge-depth-bg);
-      border: 1px solid var(--badge-depth-border);
     }
 
     .badge-left {
@@ -741,17 +730,6 @@
           </div>
         </div>
 
-        <div class="stat-badge snowdepth-badge" id="badge-snow-depth" role="button" tabindex="0" title="Klikkaa avataksesi tämän päivän tuntiennusteen">
-          <div class="badge-left">
-            <span class="badge-label">📏 Sammatti lumen syvyys</span>
-            <span class="badge-sub" id="badge-depth-sub">Nyt maassa</span>
-          </div>
-          <div class="badge-right">
-            <span class="stat-val" id="badge-depth-val">-- cm</span>
-            <span class="badge-jump">↗</span>
-          </div>
-        </div>
-
         <div class="stat-badge snowsum-badge" id="badge-snow-sum" role="button" tabindex="0" title="Klikkaa avataksesi lumisimman päivän tuntiennusteen">
           <div class="badge-left">
             <span class="badge-label">🌨️ 10 vrk lumikertymä</span>
@@ -977,8 +955,6 @@
 
     function updateSammattiBadges(data) {
       const daily = data.daily;
-      const current = data.current;
-      const hourly = data.hourly;
       if (!daily || !daily.time) return;
 
       // 1. Alin lämpötila
@@ -1016,24 +992,7 @@
       document.getElementById("badge-rain-sub").textContent = maxPrecip > 0 ? rainSub : "Poutajakso";
       bindBadgeClick(document.getElementById("badge-max-rain"), rainIdx);
 
-      // 3. Lumen syvyys nyt (haetaan nykyisen tunnin kohdalta hourly.snow_depth-taulukosta, yksikkö metri -> cm)
-      let snowDepthMeters = 0;
-      if (hourly && hourly.snow_depth && hourly.time) {
-        const currentHourPrefix = current && current.time ? current.time.slice(0, 13) : "";
-        let hourIdx = currentHourPrefix
-          ? hourly.time.findIndex(t => t.startsWith(currentHourPrefix))
-          : 0;
-        if (hourIdx < 0) hourIdx = 0;
-        snowDepthMeters = hourly.snow_depth[hourIdx] ?? 0;
-      }
-      const snowDepthCm = snowDepthMeters * 100;
-      const depthValEl = document.getElementById("badge-depth-val");
-      depthValEl.textContent = formatSnowCm(snowDepthCm);
-      depthValEl.className = `stat-val ${snowDepthCm > 0 ? "accent-val" : ""}`;
-      document.getElementById("badge-depth-sub").textContent = snowDepthCm > 0 ? "Nyt maassa" : "Lumeton maa";
-      bindBadgeClick(document.getElementById("badge-snow-depth"), 0);
-
-      // 4. 10 vrk lumikertymä yhteensä (snowfall_sum on cm)
+      // 3. 10 vrk lumikertymä yhteensä (snowfall_sum on cm)
       const snowArr = daily.snowfall_sum || [];
       let totalSnowCm = 0;
       let snowiestIdx = 0;
@@ -1072,4 +1031,273 @@
       const W = 500;
       const H = 108;
       const padL = 26;
-      const
+      const padR = 22;
+      const padT = 20;
+      const padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const temps = hours.map(h => h.temp);
+      const precips = hours.map(h => h.precip || 0);
+      const minT = Math.min(...temps);
+      const maxT = Math.max(...temps);
+      const spanT = Math.max(maxT - minT, 2);
+      const maxP = Math.max(...precips, 1);
+
+      const getX = (i) => padL + (i / (hours.length - 1)) * plotW;
+      const getY = (t) => padT + plotH - ((t - minT) / spanT) * plotH;
+
+      const barW = Math.max(4, Math.min(14, (plotW / hours.length) * 0.55));
+      let barsSvg = "";
+      hours.forEach((h, i) => {
+        if ((h.precip || 0) > 0) {
+          const bh = Math.max(3, (h.precip / maxP) * (plotH * 0.65));
+          const bx = getX(i) - barW / 2;
+          const by = padT + plotH - bh;
+          barsSvg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--accent)" opacity="0.28"/>`;
+        }
+      });
+
+      let zeroLineSvg = "";
+      if (minT < 0 && maxT > 0) {
+        const y0 = getY(0);
+        zeroLineSvg = `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--muted)" stroke-dasharray="3,3" stroke-width="1" opacity="0.5"/>`;
+      }
+
+      const points = hours.map((h, i) => `${getX(i).toFixed(1)},${getY(h.temp).toFixed(1)}`);
+      const polyline = `<polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${points.join(" ")}"/>`;
+
+      let dotsSvg = "";
+      let labelsSvg = "";
+      const step = hours.length > 14 ? 3 : hours.length > 7 ? 2 : 1;
+
+      hours.forEach((h, i) => {
+        const cx = getX(i);
+        const cy = getY(h.temp);
+        const dotColor = h.temp > 0 ? "var(--warm)" : "var(--cold)";
+
+        if (i % step === 0 || i === hours.length - 1) {
+          dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" fill="${dotColor}"/>`;
+          labelsSvg += `<text x="${cx.toFixed(1)}" y="${(cy - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${Math.round(h.temp)}°</text>`;
+          labelsSvg += `<text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="10" fill="var(--muted)">${h.time.slice(0, 2)}</text>`;
+        }
+      });
+
+      return `
+        <div class="chart-box">
+          <div class="chart-caption">
+            <span>Lämpötila (°C) &amp; sade (pylväät)</span>
+            <span>${formatTemp(minT)} … ${formatTemp(maxT)}</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--chart-grid)" stroke-width="1"/>
+            ${zeroLineSvg}
+            ${barsSvg}
+            ${polyline}
+            ${dotsSvg}
+            ${labelsSvg}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderHourlyRows(hours, isToday) {
+      const currentHour = new Date().getHours();
+      const visibleHours = isToday
+        ? hours.filter(h => parseInt(h.time.split(":")[0], 10) >= currentHour)
+        : hours;
+
+      if (visibleHours.length === 0) {
+        return `<div class="hourly-empty">Ei jäljellä olevia tunteja tälle päivälle.</div>`;
+      }
+
+      const chartHtml = renderHourlyChart(visibleHours);
+
+      const rowsHtml = visibleHours.map(h => {
+        const desc = getWeatherText(h.code);
+        const tempClass = h.temp > 0 ? "above-zero" : "below-zero";
+        const precip = (h.precip ?? 0).toFixed(1).replace(".", ",");
+        const wind = Math.round(h.wind ?? 0);
+        const feelsText = Math.round(h.feels) !== Math.round(h.temp)
+          ? `<span class="hourly-feels">Tuntuu ${formatTemp(h.feels)}</span>`
+          : "";
+
+        return `
+          <div class="hourly-row">
+            <span class="hourly-time">${h.time}</span>
+            <span class="weather-icon-box">${getWeatherSvg(h.code, 20)}</span>
+            <div>
+              <span class="hourly-desc">${desc}</span>
+              ${feelsText}
+            </div>
+            <span class="hourly-temp ${tempClass}">${formatTemp(h.temp)}</span>
+            <div class="hourly-meta">
+              <span>💧 ${precip} mm</span>
+              <span>💨 ${wind} m/s</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return chartHtml + rowsHtml;
+    }
+
+    function renderAllCards(globalMin, globalMax) {
+      const span = Math.max(globalMax - globalMin, 1);
+
+      LOCATIONS.forEach(loc => {
+        const payload = weatherStore[loc.id];
+        if (!payload) return;
+
+        const card = document.getElementById(loc.id);
+        const { daily, hourlyByDate, current } = payload;
+        let daysHtml = "";
+
+        for (let i = 0; i < daily.time.length; i++) {
+          const dateStr = daily.time[i];
+          const dateInfo = formatDateFi(dateStr, i);
+          const desc = getWeatherText(daily.weather_code[i]);
+          const maxTemp = daily.temperature_2m_max[i];
+          const minTemp = daily.temperature_2m_min[i];
+          const precip = (daily.precipitation_sum[i] ?? 0).toFixed(1).replace(".", ",");
+          const snowCm = daily.snowfall_sum ? (daily.snowfall_sum[i] ?? 0) : 0;
+          const wind = Math.round(daily.wind_speed_10m_max[i] ?? 0);
+          const tempClass = maxTemp > 0 ? "above-zero" : "below-zero";
+          const hours = hourlyByDate[dateStr] || [];
+
+          const leftPct = ((minTemp - globalMin) / span) * 100;
+          const widthPct = Math.max(((maxTemp - minTemp) / span) * 100, 7);
+          const gradient = getRangeGradient(minTemp, maxTemp);
+
+          const precipOrSnow = snowCm >= 0.5
+            ? `<span class="snow-tag">❄️ ${formatSnowCm(snowCm)}</span>`
+            : `<span>💧 ${precip} mm</span>`;
+
+          daysHtml += `
+            <div class="day-wrapper" data-day-index="${i}">
+              <div class="day-row" onclick="toggleDay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDay(this);}" role="button" tabindex="0" aria-expanded="false" title="${desc}">
+                <div>
+                  <span class="day-name">${dateInfo.label}</span>
+                  <span class="day-date">${dateInfo.sub}</span>
+                </div>
+                <div class="weather-icon-box">
+                  ${getWeatherSvg(daily.weather_code[i], 26)}
+                </div>
+                <div class="temp-range-cell">
+                  <span class="range-min">${formatTemp(minTemp)}</span>
+                  <div class="range-track">
+                    <div class="range-fill" style="left: ${leftPct.toFixed(1)}%; width: ${widthPct.toFixed(1)}%; background: ${gradient};"></div>
+                  </div>
+                  <span class="range-max ${tempClass}">${formatTemp(maxTemp)}</span>
+                </div>
+                <div class="details">
+                  ${precipOrSnow}
+                  <span>💨 ${wind} m/s</span>
+                </div>
+                <span class="chevron">▼</span>
+              </div>
+              <div class="hourly-panel">
+                ${renderHourlyRows(hours, i === 0)}
+              </div>
+            </div>
+          `;
+        }
+
+        const nowTemp = current && typeof current.temperature_2m === "number"
+          ? formatTemp(current.temperature_2m)
+          : "";
+        const nowCode = current && typeof current.weather_code === "number"
+          ? current.weather_code
+          : daily.weather_code[0];
+
+        const nowBadgeHtml = nowTemp !== ""
+          ? `
+            <div class="card-now" title="Lämpötila nyt">
+              ${getWeatherSvg(nowCode, 24)}
+              <div>
+                <span class="now-temp">${nowTemp}</span>
+                <span class="now-label">Nyt</span>
+              </div>
+            </div>
+          `
+          : "";
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2>${loc.name}</h2>
+              <p class="card-meta">${loc.lat.toFixed(3)}°N, ${loc.lon.toFixed(3)}°E</p>
+            </div>
+            ${nowBadgeHtml}
+          </div>
+          <div class="forecast-list">
+            ${daysHtml}
+          </div>
+        `;
+      });
+    }
+
+    async function fetchLocationWeather(loc) {
+      const card = document.getElementById(loc.id);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max&hourly=temperature_2m,apparent_temperature,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms&timezone=Europe%2FHelsinki&forecast_days=10`;
+
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+
+        weatherStore[loc.id] = {
+          daily: data.daily,
+          current: data.current,
+          hourlyByDate: groupHourlyByDate(data.hourly)
+        };
+
+        if (loc.id === "card-sammatti") {
+          updateSammattiBadges(data);
+        }
+      } catch (err) {
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2>${loc.name}</h2>
+              <p class="card-meta">${loc.lat.toFixed(3)}°N, ${loc.lon.toFixed(3)}°E</p>
+            </div>
+          </div>
+          <div class="status error">Säätietojen haku epäonnistui (${err.message}). Yritä päivittää hetken kuluttua.</div>
+        `;
+      }
+    }
+
+    async function loadAllWeather() {
+      const btn = document.getElementById("refresh-btn");
+      const updatedEl = document.getElementById("updated-time");
+      btn.disabled = true;
+      weatherStore = {};
+
+      await Promise.all(LOCATIONS.map(fetchLocationWeather));
+
+      let allMins = [];
+      let allMaxs = [];
+      Object.values(weatherStore).forEach(entry => {
+        if (entry && entry.daily) {
+          allMins.push(...entry.daily.temperature_2m_min);
+          allMaxs.push(...entry.daily.temperature_2m_max);
+        }
+      });
+
+      if (allMins.length > 0 && allMaxs.length > 0) {
+        renderAllCards(Math.min(...allMins), Math.max(...allMaxs));
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
+      updatedEl.textContent = `Päivitetty klo ${timeStr}`;
+      btn.disabled = false;
+    }
+
+    loadAllWeather();
+  </script>
+</body>
+</html>
