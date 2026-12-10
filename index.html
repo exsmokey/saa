@@ -679,15 +679,6 @@
       display: block;
     }
 
-    .day-sun-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding: 0 4px 8px;
-    }
-
     .chart-box {
       background-color: var(--card-bg);
       border: 1px solid var(--border);
@@ -1478,18 +1469,14 @@
       `;
     }
 
-    function renderHourlyRows(hours, isToday, sunInfo) {
+    function renderHourlyRows(hours, isToday) {
       const currentHour = new Date().getHours();
       const visibleHours = isToday
         ? hours.filter(h => parseInt(h.time.split(":")[0], 10) >= currentHour)
         : hours;
 
-      const sunBarHtml = sunInfo
-        ? `<div class="day-sun-bar"><span>🌅 Nousu ${sunInfo.rise} · 🌇 Lasku ${sunInfo.set}</span><span>Päivä ${sunInfo.duration}</span></div>`
-        : "";
-
       if (visibleHours.length === 0) {
-        return `${sunBarHtml}<div class="hourly-empty">Ei jäljellä olevia tunteja tälle päivälle.</div>`;
+        return `<div class="hourly-empty">Ei jäljellä olevia tunteja tälle päivälle.</div>`;
       }
 
       const chartPoints = visibleHours.map(h => ({
@@ -1518,7 +1505,7 @@
         `;
       }).join("");
 
-      return sunBarHtml + chartHtml + rowsHtml;
+      return chartHtml + rowsHtml;
     }
 
     function renderAllCards(globalMin, globalMax) {
@@ -1545,7 +1532,6 @@
           const dir = daily.wind_direction_10m_dominant ? daily.wind_direction_10m_dominant[i] : null;
           const tempClass = maxTemp > 0 ? "above-zero" : "below-zero";
           const hours = hourlyByDate[dateStr] || [];
-          const sunInfo = daily.sunrise && daily.sunset ? formatSunInfo(daily.sunrise[i], daily.sunset[i]) : null;
 
           const leftPct = ((minTemp - globalMin) / span) * 100;
           const widthPct = Math.max(((maxTemp - minTemp) / span) * 100, 7);
@@ -1581,7 +1567,7 @@
                 <span class="chevron">▼</span>
               </div>
               <div class="hourly-panel">
-                ${renderHourlyRows(hours, i === 0, sunInfo)}
+                ${renderHourlyRows(hours, i === 0)}
               </div>
             </div>
           `;
