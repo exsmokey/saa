@@ -131,13 +131,15 @@
 
     .header-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .updated {
       font-size: 0.84rem;
       color: var(--muted);
+      margin-right: 4px;
     }
 
     .btn {
@@ -152,6 +154,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
@@ -176,6 +179,27 @@
     .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    :root[data-theme="dark"] .btn-secondary {
+      color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-secondary {
+        color: var(--accent);
+      }
     }
 
     .btn-ghost {
@@ -326,10 +350,10 @@
       .mobile-tabs {
         display: flex;
       }
-      .grid[data-mobile-view="katajanokka"] #card-sammatti {
+      .grid[data-mobile-view="katajanokka"] .loc-sammatti {
         display: none;
       }
-      .grid[data-mobile-view="sammatti"] #card-katajanokka {
+      .grid[data-mobile-view="sammatti"] .loc-katajanokka {
         display: none;
       }
     }
@@ -345,6 +369,10 @@
       .grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .card {
@@ -427,7 +455,7 @@
 
     .day-row {
       display: grid;
-      grid-template-columns: 5.1rem 1.7rem minmax(5rem, 1.3fr) 4.1rem 0.85rem;
+      grid-template-columns: 5.1rem 1.7rem minmax(5rem, 1.3fr) 4.3rem 0.85rem;
       align-items: center;
       gap: 7px;
       padding: 10px 4px;
@@ -628,6 +656,116 @@
       text-align: center;
     }
 
+    /* Observations View */
+    .obs-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .obs-banner-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .obs-banner-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .obs-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .obs-metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .obs-metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .obs-metric-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .obs-metric-val.above-zero {
+      color: var(--warm);
+    }
+
+    .obs-metric-val.below-zero {
+      color: var(--cold);
+    }
+
+    .obs-table-header {
+      display: grid;
+      grid-template-columns: 3.3rem 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      padding: 6px 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .obs-table-header span:first-child {
+      text-align: left;
+    }
+
+    .obs-row {
+      display: grid;
+      grid-template-columns: 3.3rem 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      padding: 7px 4px;
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      align-items: center;
+    }
+
+    .obs-row:last-child {
+      border-bottom: none;
+    }
+
+    .obs-row span:first-child {
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .obs-card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .status {
       padding: 28px;
       text-align: center;
@@ -654,7 +792,7 @@
         padding: 14px 10px;
       }
       .day-row {
-        grid-template-columns: 4.5rem 1.4rem 1fr 3.8rem 0.75rem;
+        grid-template-columns: 4.5rem 1.4rem 1fr 4rem 0.75rem;
         gap: 4px;
         padding: 9px 2px;
       }
@@ -676,13 +814,14 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>10 päivän sääennuste</h1>
+          <h1 id="page-title">10 päivän sääennuste</h1>
           <p class="subtitle">Katajanokka (Helsinki) &amp; Myllykylä (Sammatti)</p>
         </div>
         <div class="header-actions">
           <span class="updated" id="updated-time">Haetaan tietoja...</span>
+          <button class="btn btn-secondary" id="obs-toggle-btn" onclick="toggleObservationsView()">📡 Säähavainnot</button>
           <button class="btn btn-ghost" id="theme-btn" onclick="toggleTheme()" title="Vaihda vaalea / tumma teema" aria-label="Vaihda teema">🌓</button>
-          <button class="btn" id="refresh-btn" onclick="loadAllWeather()">Päivitä</button>
+          <button class="btn" id="refresh-btn" onclick="refreshCurrentView()">Päivitä</button>
         </div>
       </div>
 
@@ -716,8 +855,9 @@
       <button class="tab-btn" data-tab="sammatti" onclick="setMobileTab('sammatti')">Sammatti</button>
     </nav>
 
+    <!-- ENNUSTENÄKYMÄ -->
     <main class="grid" id="weather-grid" data-mobile-view="katajanokka">
-      <section class="card" id="card-katajanokka">
+      <section class="card loc-katajanokka" id="card-katajanokka">
         <div class="card-header">
           <div>
             <h2>Katajanokka, Helsinki</h2>
@@ -727,7 +867,7 @@
         <div class="status">Ladataan ennustetta...</div>
       </section>
 
-      <section class="card" id="card-sammatti">
+      <section class="card loc-sammatti" id="card-sammatti">
         <div class="card-header">
           <div>
             <h2>Myllykylä, Sammatti</h2>
@@ -738,8 +878,44 @@
       </section>
     </main>
 
-    <footer>
-      Säätiedot: Open-Meteo.com (MET Norway / DWD / ECMWF) · Klikkaa päivää nähdäksesi tuntikaavion
+    <!-- SÄÄHAVAINNOT-NÄKYMÄ -->
+    <section id="observations-section" class="hidden" aria-label="Säähavainnot">
+      <div class="obs-banner">
+        <div>
+          <div class="obs-banner-title">Ilmatieteen laitoksen säähavainnot</div>
+          <div class="obs-banner-sub">Lähimmät viralliset havaintoasemat (Helsinki Kaisaniemi &amp; Lohja Porla)</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="btn btn-ghost" href="https://www.ilmatieteenlaitos.fi/suomen-havainnot" target="_blank" rel="noopener noreferrer">Kaikki Suomen havainnot &amp; tutka ↗</a>
+          <button class="btn" onclick="toggleObservationsView()">← Takaisin ennusteeseen</button>
+        </div>
+      </div>
+
+      <div class="grid" id="obs-grid" data-mobile-view="katajanokka">
+        <section class="card loc-katajanokka" id="obs-card-katajanokka">
+          <div class="card-header">
+            <div>
+              <h2>Katajanokka (Helsinki Kaisaniemi)</h2>
+              <p class="card-meta">Havaintoasema ~1 km etäisyydellä</p>
+            </div>
+          </div>
+          <div class="status">Haetaan säähavaintoja...</div>
+        </section>
+
+        <section class="card loc-sammatti" id="obs-card-sammatti">
+          <div class="card-header">
+            <div>
+              <h2>Myllykylä (Lohja Porla)</h2>
+              <p class="card-meta">Lähin virallinen havaintoasema (~15 km)</p>
+            </div>
+          </div>
+          <div class="status">Haetaan säähavaintoja...</div>
+        </section>
+      </div>
+    </section>
+
+    <footer id="page-footer">
+      Sääennuste: Open-Meteo.com · Säähavainnot: Ilmatieteen laitos (avoin data) · Klikkaa päivää nähdäksesi tuntikaavion
     </footer>
   </div>
 
@@ -747,15 +923,27 @@
     const LOCATIONS = [
       {
         id: "card-katajanokka",
+        obsId: "obs-card-katajanokka",
         key: "katajanokka",
         name: "Katajanokka, Helsinki",
+        stationTitle: "Katajanokka (Helsinki Kaisaniemi)",
+        stationSub: "Ilmatieteen laitoksen havaintoasema (~1 km)",
+        fmiQuery: "fmisid=100971",
+        fmiUrl: "https://www.ilmatieteenlaitos.fi/suomen-havainnot?station=100971",
+        fmiLabel: "Asema Ilmatieteen laitoksella ↗",
         lat: 60.167,
         lon: 24.968
       },
       {
         id: "card-sammatti",
+        obsId: "obs-card-sammatti",
         key: "sammatti",
         name: "Myllykylä, Sammatti",
+        stationTitle: "Myllykylä, Sammatti (Lohja Porla)",
+        stationSub: "Lähin virallinen havaintoasema (~15 km)",
+        fmiQuery: "place=Lohja",
+        fmiUrl: "https://www.ilmatieteenlaitos.fi/saa/lohja/sammatti",
+        fmiLabel: "Sammatti Ilmatieteen laitoksella ↗",
         lat: 60.334,
         lon: 23.785
       }
@@ -763,6 +951,7 @@
 
     const WEEKDAYS = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
     let weatherStore = {};
+    let currentView = "forecast"; // "forecast" | "observations"
 
     function getWeatherSvg(code, size = 26) {
       const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
@@ -827,10 +1016,15 @@
       return (rounded === 0 ? 0 : rounded) + "°";
     }
 
-    function formatSnowCm(cm) {
-      if (!cm || cm <= 0) return "0 cm";
-      if (cm < 1) return "< 1 cm";
-      return `${Math.round(cm)} cm`;
+    function formatTempExact(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "–";
+      const fixed = value.toFixed(1).replace(".", ",");
+      return (fixed === "-0,0" ? "0,0" : fixed) + " °C";
+    }
+
+    function formatMm(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "0,0 mm";
+      return value.toFixed(1).replace(".", ",") + " mm";
     }
 
     function formatDateFi(dateStr, index) {
@@ -874,12 +1068,47 @@
     }
 
     function setMobileTab(tabKey) {
-      const grid = document.getElementById("weather-grid");
-      grid.setAttribute("data-mobile-view", tabKey);
+      const forecastGrid = document.getElementById("weather-grid");
+      const obsGrid = document.getElementById("obs-grid");
+      forecastGrid.setAttribute("data-mobile-view", tabKey);
+      obsGrid.setAttribute("data-mobile-view", tabKey);
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
       });
+    }
+
+    function toggleObservationsView() {
+      const forecastGrid = document.getElementById("weather-grid");
+      const obsSection = document.getElementById("observations-section");
+      const badgesBar = document.getElementById("sammatti-badges");
+      const titleEl = document.getElementById("page-title");
+      const toggleBtn = document.getElementById("obs-toggle-btn");
+
+      if (currentView === "forecast") {
+        currentView = "observations";
+        forecastGrid.classList.add("hidden");
+        badgesBar.classList.add("hidden");
+        obsSection.classList.remove("hidden");
+        titleEl.textContent = "Säähavainnot";
+        toggleBtn.innerHTML = "📅 Ennuste";
+        loadAllObservations();
+      } else {
+        currentView = "forecast";
+        obsSection.classList.add("hidden");
+        forecastGrid.classList.remove("hidden");
+        badgesBar.classList.remove("hidden");
+        titleEl.textContent = "10 päivän sääennuste";
+        toggleBtn.innerHTML = "📡 Säähavainnot";
+      }
+    }
+
+    function refreshCurrentView() {
+      if (currentView === "observations") {
+        loadAllObservations();
+      } else {
+        loadAllWeather();
+      }
     }
 
     function toggleDay(rowEl) {
@@ -1024,7 +1253,7 @@
       return `
         <div class="chart-box">
           <div class="chart-caption">
-            <span>Lämpötila (°C) &amp; sade (pylväät)</span>
+            <span>Lämpötila (°C) &amp; sade (mm)</span>
             <span>${formatTemp(minT)} … ${formatTemp(maxT)}</span>
           </div>
           <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
@@ -1100,8 +1329,8 @@
           const widthPct = Math.max(((maxTemp - minTemp) / span) * 100, 7);
           const gradient = getRangeGradient(minTemp, maxTemp);
 
-          const precipOrSnow = snowCm >= 0.5
-            ? `<span class="snow-tag">❄️ ${formatSnowCm(snowCm)}</span>`
+          const precipHtml = snowCm >= 0.5
+            ? `<span class="snow-tag">❄️ ${precip} mm</span>`
             : `<span>💧 ${precip} mm</span>`;
 
           daysHtml += `
@@ -1122,7 +1351,7 @@
                   <span class="range-max ${tempClass}">${formatTemp(maxTemp)}</span>
                 </div>
                 <div class="details">
-                  ${precipOrSnow}
+                  ${precipHtml}
                   <span>💨 ${wind} m/s</span>
                 </div>
                 <span class="chevron">▼</span>
@@ -1223,8 +1452,154 @@
       }
 
       const now = new Date();
-      const timeStr = now.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
+      const timeStr = now.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
       updatedEl.textContent = `Päivitetty klo ${timeStr}`;
+      btn.disabled = false;
+    }
+
+    function parseFmiObservations(xmlText) {
+      const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+      const members = xml.getElementsByTagNameNS("*", "BsWfsElement");
+      const byTime = {};
+
+      for (let i = 0; i < members.length; i++) {
+        const el = members[i];
+        const time = el.getElementsByTagNameNS("*", "Time")[0]?.textContent?.trim();
+        const param = el.getElementsByTagNameNS("*", "ParameterName")[0]?.textContent?.trim();
+        const rawVal = el.getElementsByTagNameNS("*", "ParameterValue")[0]?.textContent?.trim();
+
+        if (!time || !param) continue;
+        if (!byTime[time]) byTime[time] = { time };
+
+        const num = rawVal && rawVal !== "NaN" ? parseFloat(rawVal) : null;
+        byTime[time][param] = Number.isNaN(num) ? null : num;
+      }
+
+      return Object.values(byTime).sort((a, b) => new Date(b.time) - new Date(a.time));
+    }
+
+    function formatHelsinkiHour(isoTime) {
+      return new Date(isoTime)
+        .toLocaleTimeString("fi-FI", { timeZone: "Europe/Helsinki", hour: "2-digit", minute: "2-digit" })
+        .replace(".", ":");
+    }
+
+    async function fetchLocationObservations(loc) {
+      const card = document.getElementById(loc.obsId);
+      const start = new Date(Date.now() - 12 * 3600 * 1000);
+      start.setUTCMinutes(0, 0, 0);
+      const startIso = start.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+      const url = `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::simple&${loc.fmiQuery}&timestep=60&starttime=${startIso}&parameters=t2m,ws_10min,wg_10min,rh,r_1h`;
+
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const xmlText = await response.text();
+        const rows = parseFmiObservations(xmlText);
+
+        if (rows.length === 0) {
+          throw new Error("Ei havaintoja saatavilla");
+        }
+
+        const latest = rows[0];
+        const tempClass = typeof latest.t2m === "number" && latest.t2m > 0 ? "above-zero" : "below-zero";
+        const windText = typeof latest.ws_10min === "number"
+          ? `${latest.ws_10min.toFixed(1).replace(".", ",")} m/s` + (typeof latest.wg_10min === "number" ? ` (${Math.round(latest.wg_10min)})` : "")
+          : "–";
+        const rhText = typeof latest.rh === "number" ? `${Math.round(latest.rh)} %` : "–";
+        const rainText = formatMm(latest.r_1h ?? 0);
+
+        const tableRowsHtml = rows.slice(0, 12).map(r => {
+          const tClass = typeof r.t2m === "number" && r.t2m > 0 ? "above-zero" : "below-zero";
+          const tStr = typeof r.t2m === "number" ? `${r.t2m.toFixed(1).replace(".", ",")}°` : "–";
+          const rStr = formatMm(r.r_1h ?? 0);
+          const wStr = typeof r.ws_10min === "number" ? `${r.ws_10min.toFixed(1).replace(".", ",")}` : "–";
+          const hStr = typeof r.rh === "number" ? `${Math.round(r.rh)} %` : "–";
+
+          return `
+            <div class="obs-row">
+              <span>${formatHelsinkiHour(r.time)}</span>
+              <span class="${tClass}" style="font-weight:700;">${tStr}</span>
+              <span>${rStr}</span>
+              <span>${wStr} m/s</span>
+              <span>${hStr}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2>${loc.stationTitle}</h2>
+              <p class="card-meta">${loc.stationSub} · klo ${formatHelsinkiHour(latest.time)}</p>
+            </div>
+          </div>
+
+          <div class="obs-metrics">
+            <div class="obs-metric-box">
+              <span class="obs-metric-label">🌡️ Lämpötila</span>
+              <span class="obs-metric-val ${tempClass}">${formatTempExact(latest.t2m)}</span>
+            </div>
+            <div class="obs-metric-box">
+              <span class="obs-metric-label">💧 Sademäärä (1 h)</span>
+              <span class="obs-metric-val">${rainText}</span>
+            </div>
+            <div class="obs-metric-box">
+              <span class="obs-metric-label">💨 Tuuli (puuska)</span>
+              <span class="obs-metric-val">${windText}</span>
+            </div>
+            <div class="obs-metric-box">
+              <span class="obs-metric-label">💦 Ilmankosteus</span>
+              <span class="obs-metric-val">${rhText}</span>
+            </div>
+          </div>
+
+          <div class="obs-table-header">
+            <span>Klo</span>
+            <span>Lämpö</span>
+            <span>Sade</span>
+            <span>Tuuli</span>
+            <span>Kosteus</span>
+          </div>
+          <div>
+            ${tableRowsHtml}
+          </div>
+
+          <div class="obs-card-footer">
+            <span class="card-meta">Lähde: Ilmatieteen laitos</span>
+            <a class="btn btn-secondary" href="${loc.fmiUrl}" target="_blank" rel="noopener noreferrer">${loc.fmiLabel}</a>
+          </div>
+        `;
+      } catch (err) {
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2>${loc.stationTitle}</h2>
+              <p class="card-meta">${loc.stationSub}</p>
+            </div>
+          </div>
+          <div class="status error">Havaintojen haku epäonnistui (${err.message}).</div>
+          <div class="obs-card-footer">
+            <span class="card-meta">Avaa suoraan palvelussa:</span>
+            <a class="btn" href="${loc.fmiUrl}" target="_blank" rel="noopener noreferrer">${loc.fmiLabel}</a>
+          </div>
+        `;
+      }
+    }
+
+    async function loadAllObservations() {
+      const btn = document.getElementById("refresh-btn");
+      const updatedEl = document.getElementById("updated-time");
+      btn.disabled = true;
+
+      await Promise.all(LOCATIONS.map(fetchLocationObservations));
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
+      updatedEl.textContent = `Havainnot klo ${timeStr}`;
       btn.disabled = false;
     }
 
