@@ -299,29 +299,33 @@
     .badges-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
     }
 
     .stat-badge {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-size: 0.82rem;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 10px 12px;
       color: var(--text);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
       user-select: none;
       text-align: left;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.15s ease;
       min-width: 0;
     }
 
     .stat-badge:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .stat-badge:active {
+      transform: scale(0.99);
     }
 
     .coldest-badge {
@@ -334,38 +338,78 @@
       border: 1px solid var(--badge-rain-border);
     }
 
-    .badge-left {
+    .badge-top {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       min-width: 0;
-      flex: 1 1 auto;
     }
 
     .badge-label {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--text-secondary);
       line-height: 1.2;
-      word-break: keep-all;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
 
-    .badge-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    .badge-right {
-      display: flex;
+    .badge-graph-link {
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 7px;
+      line-height: 1.25;
+      white-space: nowrap;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-badge:hover .badge-graph-link {
+      background-color: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+    }
+
+    .badge-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+
+    .badge-metric {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .badge-metric + .badge-metric {
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    .badge-kicker {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.15;
     }
 
     .stat-val {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.18;
+      margin-top: 1px;
       white-space: nowrap;
     }
 
@@ -373,10 +417,14 @@
       color: var(--accent);
     }
 
-    .badge-jump {
-      font-size: 0.76rem;
+    .badge-sub {
+      font-size: 0.67rem;
       color: var(--muted);
-      opacity: 0.8;
+      line-height: 1.2;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* ================= TABS & CARDS GRID ================= */
@@ -1525,14 +1573,18 @@
       .app-logo { width: 34px; height: 34px; border-radius: 9px; }
       h1 { font-size: 1.12rem; }
       .subtitle { font-size: 0.72rem; }
-      .updated, .badge-jump { display: none; }
+      .updated { display: none; }
       .btn { padding: 6px 9px; font-size: 0.76rem; }
       .btn-icon { padding: 6px 8px; min-width: 32px; }
-      .badges-bar { gap: 6px; }
-      .stat-badge { padding: 7px 8px; gap: 4px; }
+      .badges-bar { gap: 7px; }
+      .stat-badge { padding: 8px 9px; gap: 6px; border-radius: 12px; }
       .badge-label { font-size: 0.68rem; }
-      .badge-sub { font-size: 0.66rem; }
-      .stat-val { font-size: 0.88rem; }
+      .badge-graph-link { font-size: 0.6rem; padding: 2px 5px; }
+      .badge-split { gap: 5px; }
+      .badge-metric + .badge-metric { padding-left: 6px; }
+      .badge-kicker { font-size: 0.6rem; }
+      .stat-val { font-size: 0.92rem; }
+      .badge-sub { font-size: 0.61rem; }
       .tab-btn { padding: 7px 6px; font-size: 0.76rem; }
       .card { padding: 13px 10px; }
       .obs-metrics-bottom { gap: 5px; }
@@ -1609,25 +1661,41 @@
       <div id="warnings-container" class="hidden"></div>
 
       <div class="badges-bar" id="location-badges">
-        <div class="stat-badge coldest-badge" id="badge-min-temp" role="button" tabindex="0" title="Klikkaa avataksesi kylmimmän päivän tuntiennusteen">
-          <div class="badge-left">
-            <span class="badge-label" id="badge-min-label">🌡️ Katajanokka alin</span>
-            <span class="badge-sub" id="badge-min-sub">Ladataan...</span>
+        <div class="stat-badge coldest-badge" id="badge-min-temp" role="button" tabindex="0" title="Klikkaa avataksesi 10 päivän lämpötilaennusteen graafin">
+          <div class="badge-top">
+            <span class="badge-label" id="badge-min-label">🌡️ Katajanokka</span>
+            <span class="badge-graph-link" id="badge-temp-link">10 vrk ↗</span>
           </div>
-          <div class="badge-right">
-            <span class="stat-val" id="badge-min-val">--°</span>
-            <span class="badge-jump">↗</span>
+          <div class="badge-split">
+            <div class="badge-metric">
+              <span class="badge-kicker">Alin</span>
+              <span class="stat-val" id="badge-min-val">--°</span>
+              <span class="badge-sub" id="badge-min-sub">Ladataan...</span>
+            </div>
+            <div class="badge-metric">
+              <span class="badge-kicker">Ylin</span>
+              <span class="stat-val" id="badge-max-val">--°</span>
+              <span class="badge-sub" id="badge-max-sub">Ladataan...</span>
+            </div>
           </div>
         </div>
 
-        <div class="stat-badge precip-badge" id="badge-max-rain" role="button" tabindex="0" title="Klikkaa avataksesi sateisimman päivän tuntiennusteen">
-          <div class="badge-left">
-            <span class="badge-label" id="badge-rain-label">💧 Katajanokka sade</span>
-            <span class="badge-sub" id="badge-rain-sub">Ladataan...</span>
+        <div class="stat-badge precip-badge" id="badge-max-rain" role="button" tabindex="0" title="Klikkaa avataksesi 10 päivän sade-ennusteen graafin">
+          <div class="badge-top">
+            <span class="badge-label" id="badge-rain-label">💧 Katajanokka</span>
+            <span class="badge-graph-link" id="badge-rain-link">10 vrk ↗</span>
           </div>
-          <div class="badge-right">
-            <span class="stat-val" id="badge-rain-val">-- mm</span>
-            <span class="badge-jump">↗</span>
+          <div class="badge-split">
+            <div class="badge-metric">
+              <span class="badge-kicker">Sateisin</span>
+              <span class="stat-val" id="badge-rain-val">-- mm</span>
+              <span class="badge-sub" id="badge-rain-sub">Ladataan...</span>
+            </div>
+            <div class="badge-metric">
+              <span class="badge-kicker">10 vrk yht.</span>
+              <span class="stat-val" id="badge-rain-total-val">-- mm</span>
+              <span class="badge-sub" id="badge-rain-total-sub">Ladataan...</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1747,6 +1815,35 @@
 
     <div class="forecast-install-bar" id="forecast-install-section">
       <button class="btn btn-install-bottom" id="install-app-btn" onclick="triggerPwaInstall()" title="Lisää sovellus kotinäytölle">📲 Asenna sovellus kotinäytölle</button>
+    </div>
+  </div>
+
+  <!-- 10 vrk ennustegraafi-modaali -->
+  <div class="modal-backdrop hidden" id="forecast-chart-modal" onclick="if(event.target===this)closeForecastChartModal()">
+    <div class="hist-modal" role="dialog" aria-modal="true" aria-labelledby="fc-modal-title">
+      <div class="hist-modal-header">
+        <div>
+          <h3 id="fc-modal-title">📊 10 vrk ennustegraafi</h3>
+          <p class="hist-modal-sub" id="fc-modal-sub">MET Norway / Open-Meteo</p>
+        </div>
+        <button class="btn btn-icon" onclick="closeForecastChartModal()" aria-label="Sulje">✕</button>
+      </div>
+
+      <div class="hist-modal-tabs" id="fc-modal-metric-tabs" aria-label="Valitse suure">
+        <button class="hist-modal-tab" data-metric="temp" onclick="openForecastChartModal(state.fcChartLocKey, 'temp')">🌡️ Lämpötila</button>
+        <button class="hist-modal-tab" data-metric="rain" onclick="openForecastChartModal(state.fcChartLocKey, 'rain')">💧 Sademäärä</button>
+      </div>
+
+      <div class="hist-modal-tabs" id="fc-modal-loc-tabs" aria-label="Valitse paikkakunta"></div>
+
+      <div id="fc-modal-body">
+        <div class="status">Ladataan ennustegraafia...</div>
+      </div>
+
+      <div class="hist-modal-footer">
+        <span>Ennustedata: MET Norway / Open-Meteo.com</span>
+        <button class="btn" onclick="closeForecastChartModal()">Sulje</button>
+      </div>
     </div>
   </div>
 
@@ -1886,6 +1983,8 @@
       searchedLoc: null,
       weather: {},
       obsHistory: {},
+      fcChartLocKey: "katajanokka",
+      fcChartMetric: "temp",
       histLocKey: "katajanokka",
       histMetric: "rain",
       view: "forecast",
@@ -2437,9 +2536,9 @@
     function formatDateFi(dateStr, index) {
       const d = new Date(`${dateStr}T12:00:00`);
       const formatted = `${d.getDate()}.${d.getMonth() + 1}.`;
-      if (index === 0) return { label: "Tänään", sub: `${WEEKDAYS[d.getDay()]} ${formatted}` };
-      if (index === 1) return { label: "Huomenna", sub: `${WEEKDAYS[d.getDay()]} ${formatted}` };
-      return { label: WEEKDAYS[d.getDay()], sub: formatted };
+      if (index === 0) return { label: "Tänään", sub: `${WEEKDAYS[d.getDay()]} ${formatted}`, short: formatted };
+      if (index === 1) return { label: "Huomenna", sub: `${WEEKDAYS[d.getDay()]} ${formatted}`, short: formatted };
+      return { label: WEEKDAYS[d.getDay()], sub: formatted, short: formatted };
     }
 
     function groupHourlyByDate(hourly) {
@@ -2500,30 +2599,13 @@
       rowEl.setAttribute("aria-expanded", String(isOpen));
     }
 
-    function jumpToLocationDay(locationKey, dayIndex) {
-      const loc = getLocationByKey(locationKey);
-      if ($("weather-grid").getAttribute("data-mobile-view") !== loc.key) {
-        selectLocationTab(loc.key);
-      }
-
-      const wrapper = document.querySelector(`#card-${loc.key} .day-wrapper[data-day-index="${dayIndex}"]`);
-      if (!wrapper) return;
-
-      if (!wrapper.classList.contains("open")) {
-        wrapper.classList.add("open");
-        wrapper.querySelector(".day-row")?.setAttribute("aria-expanded", "true");
-      }
-
-      wrapper.scrollIntoView({ behavior: "smooth", block: "center" });
-      wrapper.classList.remove("highlight-flash");
-      void wrapper.offsetWidth;
-      wrapper.classList.add("highlight-flash");
-    }
-
     function updateLocationBadges(locationKey) {
       const minLabel = $("badge-min-label"), rainLabel = $("badge-rain-label");
       const minVal = $("badge-min-val"), minSub = $("badge-min-sub");
+      const maxVal = $("badge-max-val"), maxSub = $("badge-max-sub");
       const rainVal = $("badge-rain-val"), rainSub = $("badge-rain-sub");
+      const rainTotVal = $("badge-rain-total-val"), rainTotSub = $("badge-rain-total-sub");
+      const tempCard = $("badge-min-temp"), rainCard = $("badge-max-rain");
 
       if (locationKey === "search" && !state.searchedLoc) {
         minLabel.textContent = "🌡️ Hae paikkakunta";
@@ -2531,48 +2613,356 @@
         minVal.textContent = "--°";
         minVal.className = "stat-val";
         minSub.textContent = "Kirjoita kunta";
+        maxVal.textContent = "--°";
+        maxVal.className = "stat-val";
+        maxSub.textContent = "Kirjoita kunta";
         rainVal.textContent = "-- mm";
         rainVal.className = "stat-val";
         rainSub.textContent = "Kirjoita kunta";
+        rainTotVal.textContent = "-- mm";
+        rainTotVal.className = "stat-val";
+        rainTotSub.textContent = "Kirjoita kunta";
+        tempCard.onclick = () => selectLocationTab("search");
+        rainCard.onclick = () => selectLocationTab("search");
         return;
       }
 
       const loc = getLocationByKey(locationKey);
-      minLabel.textContent = `🌡️ ${loc.shortName} alin`;
-      rainLabel.textContent = `💧 ${loc.shortName} sade`;
+      minLabel.textContent = `🌡️ ${loc.shortName}`;
+      rainLabel.textContent = `💧 ${loc.shortName}`;
+      tempCard.onclick = () => openForecastChartModal(loc.key, "temp");
+      rainCard.onclick = () => openForecastChartModal(loc.key, "rain");
 
       const daily = state.weather[loc.key]?.daily;
       if (!daily?.time) {
         minVal.textContent = "--°";
         minVal.className = "stat-val";
         minSub.textContent = "Ladataan...";
+        maxVal.textContent = "--°";
+        maxVal.className = "stat-val";
+        maxSub.textContent = "Ladataan...";
         rainVal.textContent = "-- mm";
         rainVal.className = "stat-val";
         rainSub.textContent = "Ladataan...";
+        rainTotVal.textContent = "-- mm";
+        rainTotVal.className = "stat-val";
+        rainTotSub.textContent = "Ladataan...";
         return;
       }
 
       let minIdx = 0;
+      let maxIdx = 0;
       daily.temperature_2m_min.forEach((t, i) => {
         if (t < daily.temperature_2m_min[minIdx]) minIdx = i;
       });
+      daily.temperature_2m_max.forEach((t, i) => {
+        if (t > daily.temperature_2m_max[maxIdx]) maxIdx = i;
+      });
+
       const minTemp = daily.temperature_2m_min[minIdx];
       const minDate = formatDateFi(daily.time[minIdx], minIdx);
       minVal.textContent = formatTemp(minTemp);
       minVal.className = `stat-val ${minTemp > 0 ? "above-zero" : "below-zero"}`;
       minSub.textContent = minIdx <= 1 ? minDate.label : `${minDate.label} ${minDate.sub}`;
-      $("badge-min-temp").onclick = () => jumpToLocationDay(loc.key, minIdx);
+
+      const maxTemp = daily.temperature_2m_max[maxIdx];
+      const maxDate = formatDateFi(daily.time[maxIdx], maxIdx);
+      maxVal.textContent = formatTemp(maxTemp);
+      maxVal.className = `stat-val ${maxTemp > 0 ? "above-zero" : "below-zero"}`;
+      maxSub.textContent = maxIdx <= 1 ? maxDate.label : `${maxDate.label} ${maxDate.sub}`;
 
       let rainIdx = 0;
+      let rainTotal = 0;
+      let rainyDays = 0;
       daily.precipitation_sum.forEach((p, i) => {
-        if ((p || 0) > (daily.precipitation_sum[rainIdx] || 0)) rainIdx = i;
+        const val = p || 0;
+        rainTotal += val;
+        if (val >= 0.2) rainyDays += 1;
+        if (val > (daily.precipitation_sum[rainIdx] || 0)) rainIdx = i;
       });
+
       const maxPrecip = daily.precipitation_sum[rainIdx] || 0;
       const rainDate = formatDateFi(daily.time[rainIdx], rainIdx);
       rainVal.textContent = formatMm(maxPrecip);
       rainVal.className = `stat-val ${maxPrecip > 0 ? "accent-val" : ""}`;
       rainSub.textContent = maxPrecip > 0 ? (rainIdx <= 1 ? rainDate.label : `${rainDate.label} ${rainDate.sub}`) : "Poutajakso";
-      $("badge-max-rain").onclick = () => jumpToLocationDay(loc.key, rainIdx);
+
+      rainTotVal.textContent = formatMm(rainTotal);
+      rainTotVal.className = `stat-val ${rainTotal > 0 ? "accent-val" : ""}`;
+      rainTotSub.textContent = rainyDays > 0 ? `${rainyDays} sadepv` : "Ei sadetta";
+    }
+
+    /* ================= 10-DAY FORECAST CHART MODAL ================= */
+    function buildForecastChartModel(daily, metric) {
+      const W = 560, H = 205, padL = 44, padR = 16, padT = 18, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const count = daily.time.length;
+      const getX = (i) => padL + (i / Math.max(count - 1, 1)) * plotW;
+
+      if (metric === "temp") {
+        const minObs = Math.min(...daily.temperature_2m_min);
+        const maxObs = Math.max(...daily.temperature_2m_max);
+        const yMin = Math.floor((minObs - 1) / 2) * 2;
+        const yMax = Math.ceil((maxObs + 1) / 2) * 2;
+        const span = Math.max(yMax - yMin, 4);
+        const getY = (val) => baseY - ((val - yMin) / span) * plotH;
+
+        const pts = daily.time.map((dateStr, idx) => {
+          const dInfo = formatDateFi(dateStr, idx);
+          const tMin = daily.temperature_2m_min[idx];
+          const tMax = daily.temperature_2m_max[idx];
+          const tMid = (tMin + tMax) / 2;
+          return {
+            idx,
+            shortLabel: dInfo.short,
+            fullLabel: idx <= 1 ? `${dInfo.label} (${dInfo.sub})` : `${dInfo.label} ${dInfo.sub}`,
+            tMin,
+            tMax,
+            x: getX(idx),
+            y: getY(tMax),
+            yMin: getY(tMin),
+            yMax: getY(tMax),
+            yMid: getY(tMid),
+            readout: `${idx <= 1 ? dInfo.label : `${dInfo.label} ${dInfo.sub}`}: Ylin <strong>${formatTemp(tMax)}</strong> / Alin <strong>${formatTemp(tMin)}</strong>`
+          };
+        });
+
+        const midVal = Math.round(((yMin + yMax) / 2) * 10) / 10;
+        const minTemp = Math.min(...daily.temperature_2m_min);
+        const maxTemp = Math.max(...daily.temperature_2m_max);
+
+        return {
+          W, H, padL, padR, padT, plotW, plotH, baseY, getX,
+          zeroY: yMin < 0 && yMax > 0 ? getY(0) : null,
+          ticks: [yMin, midVal, yMax].map((v) => ({
+            y: getY(v),
+            label: `${Number.isInteger(v) ? v : formatDecimal(v, 1)}°`
+          })),
+          points: pts,
+          initPoint: pts[0],
+          rightSummary: `Vaihteluväli: ${formatTemp(minTemp)} … ${formatTemp(maxTemp)}`
+        };
+      }
+
+      const rawMax = Math.max(...daily.precipitation_sum.map((v) => v || 0), 0);
+      const yMax = rawMax <= 5 ? 5 : rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
+      const getY = (val) => baseY - (val / yMax) * plotH;
+      const total = daily.precipitation_sum.reduce((sum, v) => sum + (v || 0), 0);
+
+      const pts = daily.time.map((dateStr, idx) => {
+        const dInfo = formatDateFi(dateStr, idx);
+        const rain = daily.precipitation_sum[idx] ?? 0;
+        const snow = daily.snowfall_sum?.[idx] ?? 0;
+        const snowNote = snow >= 0.5 ? ` (❄️ ~${Math.round(snow)} cm lunta)` : "";
+        return {
+          idx,
+          shortLabel: dInfo.short,
+          fullLabel: idx <= 1 ? `${dInfo.label} (${dInfo.sub})` : `${dInfo.label} ${dInfo.sub}`,
+          rain,
+          snow,
+          x: getX(idx),
+          y: getY(rain),
+          readout: `${idx <= 1 ? dInfo.label : `${dInfo.label} ${dInfo.sub}`}: <strong>${formatMm(rain)}</strong>${snowNote}`
+        };
+      });
+
+      const peak = pts.reduce((best, p) => (p.rain >= best.rain ? p : best), pts[0]);
+      const initPt = peak.rain > 0 ? peak : pts[0];
+
+      return {
+        W, H, padL, padR, padT, plotW, plotH, baseY, getX,
+        ticks: [0, yMax / 2, yMax].map((v) => ({
+          y: getY(v),
+          label: Number.isInteger(v) ? `${v} mm` : `${formatDecimal(v, 1)} mm`
+        })),
+        points: pts,
+        initPoint: initPt,
+        rightSummary: `10 vrk yht.: ${formatMm(total)}`
+      };
+    }
+
+    function renderForecastChartSvg(metric, model) {
+      const { W, H, padL, padR, padT, plotW, baseY, getX, ticks, points, initPoint, rightSummary, zeroY } = model;
+
+      const gridSvg = ticks.map((t, idx) => `
+        <line x1="${padL}" y1="${t.y.toFixed(1)}" x2="${W - padR}" y2="${t.y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1" ${idx > 0 ? 'stroke-dasharray="3,3"' : ""}/>
+        <text x="${padL - 6}" y="${(t.y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${t.label}</text>
+      `).join("");
+
+      const zeroLineSvg = typeof zeroY === "number"
+        ? `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>`
+        : "";
+
+      const xLabelsSvg = points.map((p, i) =>
+        `<text x="${getX(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.shortLabel}</text>`
+      ).join("");
+
+      let seriesSvg = "";
+      if (metric === "rain") {
+        const barW = Math.max(14, Math.min(26, (plotW / points.length) * 0.56));
+        seriesSvg = points.map((p) => {
+          const bh = p.rain > 0 ? Math.max(4, baseY - p.y) : 2;
+          const labelSvg = p.rain >= 0.1
+            ? `<text x="${p.x.toFixed(1)}" y="${Math.max(padT + 9, baseY - bh - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-secondary)">${formatDecimal(p.rain, 1)}</text>`
+            : "";
+          return `
+            <rect x="${(p.x - barW / 2).toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="var(--accent)" opacity="${p.rain > 0 ? "0.85" : "0.22"}"/>
+            ${labelSvg}
+          `;
+        }).join("");
+      } else {
+        const areaPath = `M ${points.map((p) => `${p.x.toFixed(1)},${p.yMax.toFixed(1)}`).join(" L ")} L ${[...points].reverse().map((p) => `${p.x.toFixed(1)},${p.yMin.toFixed(1)}`).join(" L ")} Z`;
+        const maxLine = points.map((p) => `${p.x.toFixed(1)},${p.yMax.toFixed(1)}`).join(" ");
+        const minLine = points.map((p) => `${p.x.toFixed(1)},${p.yMin.toFixed(1)}`).join(" ");
+        const dotsSvg = points.map((p) => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.yMax.toFixed(1)}" r="3.4" fill="${p.tMax > 0 ? "var(--warm)" : "var(--cold)"}"/>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.yMin.toFixed(1)}" r="3" fill="${p.tMin > 0 ? "var(--warm)" : "var(--cold)"}" opacity="0.85"/>
+        `).join("");
+
+        seriesSvg = `
+          <path d="${areaPath}" fill="var(--accent)" opacity="0.16"/>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${maxLine}"/>
+          <polyline fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-dasharray="3,2" stroke-linecap="round" stroke-linejoin="round" points="${minLine}"/>
+          ${dotsSvg}
+        `;
+      }
+
+      return `
+        <div class="hist-chart-card">
+          <div class="hist-chart-readout" id="fc-chart-readout">
+            <span>${initPoint.readout}</span>
+            <span>${rightSummary}</span>
+          </div>
+          <svg id="fc-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="10 päivän ennustegraafi">
+            ${gridSvg}${zeroLineSvg}${seriesSvg}${xLabelsSvg}
+            <line id="fc-hover-line" x1="${initPoint.x.toFixed(1)}" y1="${padT}" x2="${initPoint.x.toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3,2" opacity="0.8"/>
+            <circle id="fc-hover-dot" cx="${initPoint.x.toFixed(1)}" cy="${initPoint.y.toFixed(1)}" r="5" fill="var(--accent)" stroke="var(--card-bg)" stroke-width="2"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function attachForecastChartInteractions(model) {
+      const svg = $("fc-history-svg"), readout = $("fc-chart-readout");
+      const line = $("fc-hover-line"), dot = $("fc-hover-dot");
+      if (!svg || !readout || !line || !dot || !model) return;
+
+      const onPointer = (e) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const svgX = ((e.clientX - rect.left) / rect.width) * model.W;
+        const nearest = model.points.reduce((best, p) => (Math.abs(p.x - svgX) < Math.abs(best.x - svgX) ? p : best), model.points[0]);
+
+        const cx = nearest.x.toFixed(1), cy = nearest.y.toFixed(1);
+        line.setAttribute("x1", cx);
+        line.setAttribute("x2", cx);
+        dot.setAttribute("cx", cx);
+        dot.setAttribute("cy", cy);
+        readout.innerHTML = `<span>${nearest.readout}</span><span>${model.rightSummary}</span>`;
+      };
+
+      svg.addEventListener("pointermove", onPointer);
+      svg.addEventListener("pointerdown", onPointer);
+    }
+
+    function buildForecastStatsGridHtml(daily, metric) {
+      const cards = (items) => `<div class="hist-stats-grid">${items.map(([label, val, sub]) => `
+        <div class="hist-stat-card">
+          <span class="hist-stat-label">${label}</span>
+          <span class="hist-stat-value">${val}</span>
+          <span class="hist-stat-sub">${sub}</span>
+        </div>`).join("")}</div>`;
+
+      if (metric === "temp") {
+        let minIdx = 0;
+        let maxIdx = 0;
+        let sumMid = 0;
+        daily.temperature_2m_min.forEach((t, i) => {
+          if (t < daily.temperature_2m_min[minIdx]) minIdx = i;
+          if (daily.temperature_2m_max[i] > daily.temperature_2m_max[maxIdx]) maxIdx = i;
+          sumMid += (t + daily.temperature_2m_max[i]) / 2;
+        });
+
+        const minT = daily.temperature_2m_min[minIdx];
+        const maxT = daily.temperature_2m_max[maxIdx];
+        const avgT = Math.round((sumMid / daily.time.length) * 10) / 10;
+        const minD = formatDateFi(daily.time[minIdx], minIdx);
+        const maxD = formatDateFi(daily.time[maxIdx], maxIdx);
+
+        return cards([
+          ["Alin (10 vrk)", formatTemp(minT), minIdx <= 1 ? minD.label : `${minD.label} ${minD.sub}`],
+          ["Ylin (10 vrk)", formatTemp(maxT), maxIdx <= 1 ? maxD.label : `${maxD.label} ${maxD.sub}`],
+          ["Keskiarvo", formatTempExact(avgT), "10 vrk päiväkeskiarvo"]
+        ]);
+      }
+
+      let rainIdx = 0;
+      let total = 0;
+      let rainyDays = 0;
+      daily.precipitation_sum.forEach((p, i) => {
+        const val = p || 0;
+        total += val;
+        if (val >= 0.2) rainyDays += 1;
+        if (val > (daily.precipitation_sum[rainIdx] || 0)) rainIdx = i;
+      });
+
+      const peakVal = daily.precipitation_sum[rainIdx] || 0;
+      const peakD = formatDateFi(daily.time[rainIdx], rainIdx);
+
+      return cards([
+        ["10 vrk yhteensä", formatMm(total), "Koko jakson kertymä"],
+        ["Sateisin päivä", formatMm(peakVal), peakVal > 0 ? (rainIdx <= 1 ? peakD.label : `${peakD.label} ${peakD.sub}`) : "Ei sadetta"],
+        ["Sadepäivät", `${rainyDays} pv`, "≥ 0,2 mm sadetta"]
+      ]);
+    }
+
+    function openForecastChartModal(locationKey, metric = "temp") {
+      if (locationKey === "search" && !state.searchedLoc) {
+        selectLocationTab("search");
+        return;
+      }
+
+      state.fcChartLocKey = locationKey;
+      state.fcChartMetric = metric;
+
+      const loc = getLocationByKey(locationKey);
+      const titles = {
+        temp: [`🌡️ Lämpötilaennuste – ${loc.shortName} (10 vrk)`, `${loc.name} · vuorokauden ylin ja alin lämpötila (°C)`],
+        rain: [`💧 Sade-ennuste – ${loc.shortName} (10 vrk)`, `${loc.name} · vuorokauden sadekertymä (mm)`]
+      };
+
+      const [title, sub] = titles[metric] || titles.temp;
+      $("fc-modal-title").textContent = title;
+      $("fc-modal-sub").textContent = sub;
+
+      document.querySelectorAll("#fc-modal-metric-tabs .hist-modal-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-metric") === metric);
+      });
+
+      $("fc-modal-loc-tabs").innerHTML = getAllLocations().map((l) => `
+        <button class="hist-modal-tab ${l.key === locationKey ? "active" : ""}"
+                onclick="openForecastChartModal('${l.key}', state.fcChartMetric)">
+          ${l.isSearched ? "🔍 " : ""}${escapeHtml(l.shortName)}
+        </button>
+      `).join("");
+
+      const bodyEl = $("fc-modal-body");
+      const daily = state.weather[loc.key]?.daily;
+      $("forecast-chart-modal").classList.remove("hidden");
+
+      if (!daily?.time) {
+        bodyEl.innerHTML = `<div class="status">Ladataan ennustetietoja...</div>`;
+        return;
+      }
+
+      const model = buildForecastChartModel(daily, metric);
+      bodyEl.innerHTML = buildForecastStatsGridHtml(daily, metric) + renderForecastChartSvg(metric, model);
+      attachForecastChartInteractions(model);
+    }
+
+    function closeForecastChartModal() {
+      $("forecast-chart-modal").classList.add("hidden");
     }
 
     /* ================= CHARTS & FORECAST RENDERING ================= */
@@ -2808,6 +3198,9 @@
       if (Object.keys(state.weather).length > 0) {
         renderAllCards();
         updateLocationBadges(state.activeTab);
+        if (!$("forecast-chart-modal").classList.contains("hidden")) {
+          openForecastChartModal(state.fcChartLocKey, state.fcChartMetric);
+        }
       }
 
       stampUpdatedTime();
@@ -3766,6 +4159,7 @@
     /* ================= GLOBAL KEYBOARD & INIT ================= */
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeForecastChartModal();
         closeObsHistoryModal();
         closeInstallModal();
       } else if ((e.key === "Enter" || e.key === " ") && e.target?.matches?.('[role="button"][tabindex="0"]')) {
