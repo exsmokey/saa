@@ -1242,36 +1242,43 @@
       border-radius: 11px;
       padding: 8px 10px;
       font-variant-numeric: tabular-nums;
+      min-width: 0;
     }
 
-    .obs-snow-trigger {
+    .obs-hist-trigger {
       cursor: pointer;
       position: relative;
       transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .obs-snow-trigger:hover {
+    .obs-hist-trigger:hover {
       border-color: var(--accent);
       background-color: var(--accent-soft);
       transform: translateY(-1px);
     }
 
-    .obs-snow-trigger:active {
+    .obs-hist-trigger:active {
       transform: scale(0.98);
     }
 
-    .obs-snow-trigger .obs-metric-label {
+    .obs-hist-trigger .obs-metric-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 3px;
     }
 
-    .snow-hist-hint {
-      font-size: 0.66rem;
+    .obs-hist-trigger .obs-metric-label > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hist-link-hint {
+      font-size: 0.65rem;
       font-weight: 700;
       color: var(--accent);
-      opacity: 0.9;
+      opacity: 0.92;
       flex-shrink: 0;
     }
 
@@ -1349,7 +1356,7 @@
       color: var(--warm);
     }
 
-    /* Modals (PWA Install & 30-day Snow Depth History) */
+    /* Modals (PWA Install & 30-day Observation History) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1377,7 +1384,7 @@
       gap: 14px;
     }
 
-    .snow-modal {
+    .hist-modal {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -1389,72 +1396,80 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .snow-modal-header {
+    .hist-modal-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
     }
 
-    .snow-modal-header h3 {
+    .hist-modal-header h3 {
       font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.2;
     }
 
-    .snow-modal-sub {
+    .hist-modal-sub {
       font-size: 0.75rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    .snow-modal-tabs {
+    .hist-modal-tabs {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
     }
 
-    .snow-modal-tab {
+    .hist-modal-tab {
       flex: 1;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 5px 8px;
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .snow-modal-tab.active {
+    .hist-modal-tab:hover:not(.active) {
+      color: var(--text);
+    }
+
+    .hist-modal-tab.active {
       background: var(--accent);
       color: #ffffff;
     }
 
-    :root[data-theme="dark"] .snow-modal-tab.active {
+    :root[data-theme="dark"] .hist-modal-tab.active {
       color: #0b1120;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .snow-modal-tab.active {
+      :root:not([data-theme="light"]) .hist-modal-tab.active {
         color: #0b1120;
       }
     }
 
-    .snow-stats-grid {
+    .hist-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .snow-stat-card {
+    .hist-stat-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -1462,52 +1477,53 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .snow-stat-label {
+    .hist-stat-label {
       font-size: 0.7rem;
       color: var(--muted);
       display: block;
     }
 
-    .snow-stat-value {
-      font-size: 1rem;
+    .hist-stat-value {
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
       display: block;
     }
 
-    .snow-stat-sub {
+    .hist-stat-sub {
       font-size: 0.68rem;
       color: var(--muted);
       display: block;
       margin-top: 1px;
     }
 
-    .snow-chart-card {
+    .hist-chart-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 10px 10px 6px;
     }
 
-    .snow-chart-readout {
+    .hist-chart-readout {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       margin-bottom: 6px;
       padding: 0 2px;
       min-height: 1.2rem;
+      flex-wrap: wrap;
     }
 
-    .snow-chart-readout strong {
+    .hist-chart-readout strong {
       color: var(--accent);
       font-weight: 800;
     }
 
-    .snow-chart-card svg {
+    .hist-chart-card svg {
       width: 100%;
       height: auto;
       display: block;
@@ -1515,7 +1531,7 @@
       cursor: crosshair;
     }
 
-    .snow-modal-footer {
+    .hist-modal-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1656,6 +1672,21 @@
       .card {
         padding: 13px 10px;
       }
+      .obs-metrics-bottom {
+        gap: 5px;
+      }
+      .obs-metric-box {
+        padding: 7px 7px;
+      }
+      .obs-metric-label {
+        font-size: 0.68rem;
+      }
+      .hist-link-hint {
+        font-size: 0.6rem;
+      }
+      .obs-metric-val {
+        font-size: 0.94rem;
+      }
       .radar-map-wrap {
         height: 265px;
       }
@@ -1685,11 +1716,11 @@
         gap: 6px;
         font-size: 0.76rem;
       }
-      .snow-modal {
+      .hist-modal {
         padding: 14px 12px;
       }
-      .snow-stat-value {
-        font-size: 0.92rem;
+      .hist-stat-value {
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -1887,26 +1918,32 @@
     </div>
   </div>
 
-  <!-- 30 päivän lumensyvyyshistoria-modaali -->
-  <div class="modal-backdrop hidden" id="snow-history-modal" onclick="if(event.target===this)closeSnowHistoryModal()">
-    <div class="snow-modal" role="dialog" aria-modal="true" aria-labelledby="snow-modal-title">
-      <div class="snow-modal-header">
+  <!-- 30 päivän havaintotilasto-modaali (Sade, Lumi, Kosteus) -->
+  <div class="modal-backdrop hidden" id="obs-history-modal" onclick="if(event.target===this)closeObsHistoryModal()">
+    <div class="hist-modal" role="dialog" aria-modal="true" aria-labelledby="obs-modal-title">
+      <div class="hist-modal-header">
         <div>
-          <h3 id="snow-modal-title">❄️ Lumensyvyys – 30 päivää</h3>
-          <p class="snow-modal-sub" id="snow-modal-sub">Ilmatieteen laitoksen havaintohistoria</p>
+          <h3 id="obs-modal-title">📊 30 päivän havaintotilasto</h3>
+          <p class="hist-modal-sub" id="obs-modal-sub">Ilmatieteen laitoksen havaintohistoria</p>
         </div>
-        <button class="btn btn-icon" onclick="closeSnowHistoryModal()" aria-label="Sulje">✕</button>
+        <button class="btn btn-icon" onclick="closeObsHistoryModal()" aria-label="Sulje">✕</button>
       </div>
 
-      <div class="snow-modal-tabs" id="snow-modal-tabs"></div>
-
-      <div id="snow-modal-body">
-        <div class="status">Haetaan 30 päivän lumensyvyystietoja...</div>
+      <div class="hist-modal-tabs" id="obs-modal-metric-tabs" aria-label="Valitse suure">
+        <button class="hist-modal-tab" data-metric="rain" onclick="openObsHistoryModal(activeHistLocationKey, 'rain')">💧 Sade</button>
+        <button class="hist-modal-tab" data-metric="snow" onclick="openObsHistoryModal(activeHistLocationKey, 'snow')">❄️ Lumi</button>
+        <button class="hist-modal-tab" data-metric="humidity" onclick="openObsHistoryModal(activeHistLocationKey, 'humidity')">💦 Kosteus</button>
       </div>
 
-      <div class="snow-modal-footer">
-        <span id="snow-modal-source">Havaintodata: Ilmatieteen laitos (avoin data)</span>
-        <button class="btn" onclick="closeSnowHistoryModal()">Sulje</button>
+      <div class="hist-modal-tabs" id="obs-modal-loc-tabs" aria-label="Valitse paikkakunta"></div>
+
+      <div id="obs-modal-body">
+        <div class="status">Haetaan 30 päivän havaintotilastoja...</div>
+      </div>
+
+      <div class="hist-modal-footer">
+        <span id="obs-modal-source">Havaintodata: Ilmatieteen laitos (avoin data)</span>
+        <button class="btn" onclick="closeObsHistoryModal()">Sulje</button>
       </div>
     </div>
   </div>
@@ -1990,8 +2027,9 @@
 
     const WEEKDAYS = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
     let weatherStore = {};
-    let snowHistoryCache = {};
-    let activeSnowModalKey = "katajanokka";
+    let obsHistoryCache = {};
+    let activeHistLocationKey = "katajanokka";
+    let activeHistMetric = "rain";
     let currentView = "forecast";
     let activeLocationKey = "katajanokka";
     let deferredInstallPrompt = null;
@@ -2418,7 +2456,6 @@
           return;
         }
 
-        // Prioritize Finnish matches when multiple places share the same name
         const hit = results.find(r => r.country_code === "FI") || results[0];
         const displayName = hit.admin1 && hit.admin1.toLowerCase() !== hit.name.toLowerCase()
           ? `${hit.name}, ${hit.admin1}`
@@ -2427,7 +2464,7 @@
             : hit.name;
 
         searchedLocationObj = buildSearchedLocationObject(hit.latitude, hit.longitude, displayName, hit.name, hit.name);
-        delete snowHistoryCache["search"];
+        delete obsHistoryCache["search"];
 
         try {
           localStorage.setItem("weather_searched_location", JSON.stringify({
@@ -2773,7 +2810,7 @@
 
     function refreshCurrentView() {
       if (currentView === "observations") {
-        snowHistoryCache = {};
+        obsHistoryCache = {};
         loadAllObservations();
         loadRadarFrames();
       } else {
@@ -3639,21 +3676,31 @@
           </div>
 
           <div class="obs-metrics-bottom">
-            <div class="obs-metric-box">
-              <span class="obs-metric-label">💧 Sade (1 h)</span>
-              <span class="obs-metric-val">${rainText}</span>
-            </div>
-            <div class="obs-metric-box obs-snow-trigger"
+            <div class="obs-metric-box obs-hist-trigger"
                  role="button"
                  tabindex="0"
-                 onclick="event.stopPropagation(); openSnowHistoryModal('${loc.key}')"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSnowHistoryModal('${loc.key}');}"
+                 onclick="event.stopPropagation(); openObsHistoryModal('${loc.key}', 'rain')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openObsHistoryModal('${loc.key}', 'rain');}"
+                 title="Sade 1 h – klikkaa avataksesi 30 päivän sadetilaston">
+              <span class="obs-metric-label"><span>💧 Sade</span><span class="hist-link-hint">30 vrk ↗</span></span>
+              <span class="obs-metric-val">${rainText}</span>
+            </div>
+            <div class="obs-metric-box obs-hist-trigger"
+                 role="button"
+                 tabindex="0"
+                 onclick="event.stopPropagation(); openObsHistoryModal('${loc.key}', 'snow')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openObsHistoryModal('${loc.key}', 'snow');}"
                  title="Klikkaa avataksesi 30 päivän lumensyvyyshistorian">
-              <span class="obs-metric-label"><span>❄️ Lumi</span><span class="snow-hist-hint">30 vrk ↗</span></span>
+              <span class="obs-metric-label"><span>❄️ Lumi</span><span class="hist-link-hint">30 vrk ↗</span></span>
               <span class="obs-metric-val">${snowText}</span>
             </div>
-            <div class="obs-metric-box">
-              <span class="obs-metric-label">💦 Kosteus</span>
+            <div class="obs-metric-box obs-hist-trigger"
+                 role="button"
+                 tabindex="0"
+                 onclick="event.stopPropagation(); openObsHistoryModal('${loc.key}', 'humidity')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openObsHistoryModal('${loc.key}', 'humidity');}"
+                 title="Klikkaa avataksesi 30 päivän kosteustilaston">
+              <span class="obs-metric-label"><span>💦 Kosteus</span><span class="hist-link-hint">30 vrk ↗</span></span>
               <span class="obs-metric-val">${rhText}</span>
             </div>
           </div>
@@ -3700,16 +3747,16 @@
       btn.classList.remove("spinning");
     }
 
-    /* ================= 30-DAY SNOW DEPTH HISTORY MODAL ================= */
-    async function fetchFmiSnowChunk(queryParam, startIso, endIso, targetLat = null, targetLon = null) {
-      const url = `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::simple&${queryParam}&timestep=360&starttime=${startIso}&endtime=${endIso}&parameters=snow_aws`;
+    /* ================= 30-DAY OBSERVATION HISTORY MODAL (RAIN, SNOW, HUMIDITY) ================= */
+    async function fetchFmiHistoryChunk(queryParam, startIso, endIso, targetLat = null, targetLon = null) {
+      const url = `https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::simple&${queryParam}&timestep=60&starttime=${startIso}&endtime=${endIso}&parameters=r_1h,rh,snow_aws`;
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xmlText = await res.text();
       return parseFmiObservations(xmlText, targetLat, targetLon);
     }
 
-    async function fetch30DaySnowSeriesForQuery(queryParam, targetLat = null, targetLon = null) {
+    async function fetch30DaySeriesForQuery(queryParam, targetLat = null, targetLon = null) {
       const now = new Date();
       now.setUTCMinutes(0, 0, 0);
       const chunks = [];
@@ -3723,18 +3770,59 @@
       }
 
       const results = await Promise.all(
-        chunks.map(ch => fetchFmiSnowChunk(queryParam, ch.startIso, ch.endIso, targetLat, targetLon))
+        chunks.map(ch => fetchFmiHistoryChunk(queryParam, ch.startIso, ch.endIso, targetLat, targetLon))
       );
 
-      const allRows = results.flat();
-      const byDate = {};
+      // Deduplicate timestamps across chunk boundaries
+      const rowsByTime = new Map();
+      results.flat().forEach(r => {
+        if (r && r.time) {
+          rowsByTime.set(r.time, r);
+        }
+      });
 
-      allRows.forEach(r => {
-        if (typeof r.snow_aws !== "number" || Number.isNaN(r.snow_aws)) return;
-        const val = Math.max(0, Math.round(r.snow_aws));
+      const byDate = {};
+      let latestRhVal = null;
+      let latestRhTime = 0;
+
+      rowsByTime.forEach(r => {
+        const ts = new Date(r.time).getTime();
         const dateKey = new Date(r.time).toLocaleDateString("en-CA", { timeZone: "Europe/Helsinki" });
-        if (byDate[dateKey] === undefined || val > byDate[dateKey]) {
-          byDate[dateKey] = val;
+        if (!byDate[dateKey]) {
+          byDate[dateKey] = {
+            rainSum: 0,
+            rainCount: 0,
+            snowMax: null,
+            rhSum: 0,
+            rhCount: 0,
+            rhMin: null,
+            rhMax: null
+          };
+        }
+        const entry = byDate[dateKey];
+
+        if (typeof r.r_1h === "number" && !Number.isNaN(r.r_1h)) {
+          entry.rainSum += Math.max(0, r.r_1h);
+          entry.rainCount += 1;
+        }
+
+        if (typeof r.snow_aws === "number" && !Number.isNaN(r.snow_aws)) {
+          const val = Math.max(0, Math.round(r.snow_aws));
+          if (entry.snowMax === null || val > entry.snowMax) {
+            entry.snowMax = val;
+          }
+        }
+
+        if (typeof r.rh === "number" && !Number.isNaN(r.rh)) {
+          const clampedRh = Math.max(0, Math.min(100, r.rh));
+          entry.rhSum += clampedRh;
+          entry.rhCount += 1;
+          if (entry.rhMin === null || clampedRh < entry.rhMin) entry.rhMin = clampedRh;
+          if (entry.rhMax === null || clampedRh > entry.rhMax) entry.rhMax = clampedRh;
+          if (ts >= latestRhTime) {
+            latestRhTime = ts;
+            latestRhVal = Math.round(clampedRh);
+          }
         }
       });
 
@@ -3748,88 +3836,265 @@
           month: "numeric"
         });
         const weekday = WEEKDAYS[new Date(dateKey + "T12:00:00").getDay()];
+        const raw = byDate[dateKey];
+
         days.push({
           dateKey,
           shortLabel: fiDateShort,
           fullLabel: `${weekday} ${fiDateShort}`,
-          snow: byDate[dateKey] !== undefined ? byDate[dateKey] : null
+          rain: raw && raw.rainCount > 0 ? Math.round(raw.rainSum * 10) / 10 : null,
+          snow: raw && raw.snowMax !== null ? raw.snowMax : null,
+          rhAvg: raw && raw.rhCount > 0 ? Math.round(raw.rhSum / raw.rhCount) : null,
+          rhMin: raw && raw.rhMin !== null ? Math.round(raw.rhMin) : null,
+          rhMax: raw && raw.rhMax !== null ? Math.round(raw.rhMax) : null
         });
       }
 
-      return days;
+      return { days, latestRhVal };
     }
 
-    async function get30DaySnowHistory(loc) {
-      if (snowHistoryCache[loc.key]) {
-        return snowHistoryCache[loc.key];
+    async function get30DayObsHistory(loc) {
+      if (obsHistoryCache[loc.key]) {
+        return obsHistoryCache[loc.key];
       }
 
-      let days = await fetch30DaySnowSeriesForQuery(
+      const primary = await fetch30DaySeriesForQuery(
         loc.fmiQuery,
         loc.isSearched ? loc.lat : null,
         loc.isSearched ? loc.lon : null
       );
+
+      const days = primary.days;
+      let latestRhVal = primary.latestRhVal;
       let stationUsed = loc.stationTitle;
 
-      const hasAnyData = days.some(d => d.snow !== null);
-      if (!hasAnyData && loc.fmiBackupQuery) {
-        days = await fetch30DaySnowSeriesForQuery(loc.fmiBackupQuery);
-        stationUsed = `${loc.shortName} (${loc.fmiBackupName})`;
+      const hasRain = days.some(d => d.rain !== null);
+      const hasSnow = days.some(d => d.snow !== null);
+      const hasRh = days.some(d => d.rhAvg !== null);
+
+      if ((!hasRain || !hasSnow || !hasRh) && loc.fmiBackupQuery) {
+        try {
+          const backup = await fetch30DaySeriesForQuery(loc.fmiBackupQuery);
+          const backupByDate = {};
+          backup.days.forEach(bd => {
+            backupByDate[bd.dateKey] = bd;
+          });
+
+          const supplemented = [];
+          if (!hasRain) supplemented.push("sade");
+          if (!hasSnow) supplemented.push("lumi");
+          if (!hasRh) supplemented.push("kosteus");
+
+          days.forEach(d => {
+            const b = backupByDate[d.dateKey];
+            if (!b) return;
+            if (!hasRain && d.rain === null) d.rain = b.rain;
+            if (!hasSnow && d.snow === null) d.snow = b.snow;
+            if (!hasRh && d.rhAvg === null) {
+              d.rhAvg = b.rhAvg;
+              d.rhMin = b.rhMin;
+              d.rhMax = b.rhMax;
+            }
+          });
+
+          if (!hasRh && latestRhVal === null) {
+            latestRhVal = backup.latestRhVal;
+          }
+
+          if (supplemented.length > 0) {
+            stationUsed = `${loc.stationTitle} (${supplemented.join("/")}: ${loc.fmiBackupName})`;
+          }
+        } catch (e) {}
       }
 
-      let lastKnown = null;
+      // Carry forward last known snow depth on days with sparse sensor reports
+      let lastKnownSnow = null;
       days.forEach(d => {
         if (d.snow !== null) {
-          lastKnown = d.snow;
-          d.estimated = false;
-        } else if (lastKnown !== null) {
-          d.snow = lastKnown;
-          d.estimated = true;
+          lastKnownSnow = d.snow;
+        } else if (lastKnownSnow !== null) {
+          d.snow = lastKnownSnow;
         }
       });
 
-      const payload = { days, stationUsed };
-      snowHistoryCache[loc.key] = payload;
+      const payload = { days, latestRhVal, stationUsed };
+      obsHistoryCache[loc.key] = payload;
       return payload;
     }
 
-    function renderSnowModalTabs(selectedKey) {
-      const tabsEl = document.getElementById("snow-modal-tabs");
-      if (!tabsEl) return;
+    function renderObsModalTabs(selectedKey, selectedMetric) {
+      document.querySelectorAll("#obs-modal-metric-tabs .hist-modal-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-metric") === selectedMetric);
+      });
+
+      const locTabsEl = document.getElementById("obs-modal-loc-tabs");
+      if (!locTabsEl) return;
       const locs = getAllLocations();
-      tabsEl.innerHTML = locs.map(l => `
-        <button class="snow-modal-tab ${l.key === selectedKey ? "active" : ""}"
-                onclick="openSnowHistoryModal('${l.key}')">
+      locTabsEl.innerHTML = locs.map(l => `
+        <button class="hist-modal-tab ${l.key === selectedKey ? "active" : ""}"
+                onclick="openObsHistoryModal('${l.key}', activeHistMetric)">
           ${l.isSearched ? "🔍 " : ""}${escapeHtml(l.shortName)}
         </button>
       `).join("");
     }
 
-    function renderSnowHistorySvg(days) {
-      const validPoints = days.map((d, idx) => ({ ...d, idx })).filter(d => d.snow !== null);
+    function renderObsHistorySvg(days, metric) {
+      const isValid = (d) => {
+        if (metric === "rain") return d.rain !== null;
+        if (metric === "snow") return d.snow !== null;
+        return d.rhAvg !== null;
+      };
+
+      const validPoints = days.map((d, idx) => ({ ...d, idx })).filter(isValid);
       if (validPoints.length === 0) {
-        return `<div class="status">Tältä havaintoasemalta ei ole saatavilla lumensyvyysmittauksia viimeiseltä 30 päivältä.</div>`;
+        const emptyNames = {
+          rain: "sademäärämittauksia",
+          snow: "lumensyvyysmittauksia",
+          humidity: "ilmankosteusmittauksia"
+        };
+        return `<div class="status">Tältä havaintoasemalta ei ole saatavilla ${emptyNames[metric] || "mittauksia"} viimeiseltä 30 päivältä.</div>`;
       }
 
       const W = 560;
       const H = 205;
-      const padL = 38;
+      const padL = 42;
       const padR = 16;
       const padT = 18;
       const padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
+      const baseY = (padT + plotH).toFixed(1);
 
+      const getX = (i) => padL + (i / Math.max(days.length - 1, 1)) * plotW;
+
+      let xLabelsSvg = "";
+      days.forEach((d, i) => {
+        if (i % 5 === 0 || i === days.length - 1) {
+          const x = getX(i).toFixed(1);
+          xLabelsSvg += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${d.shortLabel}</text>`;
+        }
+      });
+
+      if (metric === "rain") {
+        const rawMax = Math.max(...validPoints.map(p => p.rain), 0);
+        const yMax = rawMax <= 5 ? 5 : rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
+        const yMid = yMax / 2;
+        const getY = (val) => padT + plotH - (val / yMax) * plotH;
+
+        const totalRain = validPoints.reduce((acc, p) => acc + p.rain, 0);
+        let maxDay = validPoints[0];
+        validPoints.forEach(p => {
+          if (p.rain >= maxDay.rain) maxDay = p;
+        });
+
+        let gridSvg = "";
+        [0, yMid, yMax].forEach(tick => {
+          const y = getY(tick).toFixed(1);
+          const tickLabel = Number.isInteger(tick) ? `${tick} mm` : `${tick.toFixed(1).replace(".", ",")} mm`;
+          gridSvg += `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" ${tick > 0 ? 'stroke-dasharray="3,3"' : ""}/>
+            <text x="${padL - 6}" y="${(parseFloat(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${tickLabel}</text>
+          `;
+        });
+
+        const barW = Math.max(6, Math.min(13, (plotW / days.length) * 0.68));
+        const barsSvg = validPoints.map(p => {
+          const cx = getX(p.idx);
+          const bh = p.rain > 0 ? Math.max(3, (p.rain / yMax) * plotH) : 1.5;
+          const by = padT + plotH - bh;
+          const opacity = p.rain > 0 ? "0.85" : "0.22";
+          return `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="var(--accent)" opacity="${opacity}"/>`;
+        }).join("");
+
+        const initPt = maxDay.rain > 0 ? maxDay : validPoints[validPoints.length - 1];
+        const initX = getX(initPt.idx).toFixed(1);
+        const initY = getY(initPt.rain).toFixed(1);
+
+        return `
+          <div class="hist-chart-card">
+            <div class="hist-chart-readout" id="hist-chart-readout">
+              <span>${maxDay.rain > 0 ? `Sateisin (${maxDay.fullLabel})` : `Viimeisin (${initPt.fullLabel})`}: <strong>${formatMm(initPt.rain)}</strong></span>
+              <span>30 vrk yht.: ${formatMm(totalRain)}</span>
+            </div>
+            <svg id="obs-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="30 päivän sademäärägraafi">
+              ${gridSvg}
+              ${barsSvg}
+              ${xLabelsSvg}
+              <line id="hist-hover-line" x1="${initX}" y1="${padT}" x2="${initX}" y2="${baseY}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3,2" opacity="0.8"/>
+              <circle id="hist-hover-dot" cx="${initX}" cy="${initY}" r="5" fill="var(--accent)" stroke="var(--card-bg)" stroke-width="2"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (metric === "humidity") {
+        const minObserved = Math.min(...validPoints.map(p => p.rhMin ?? p.rhAvg));
+        const yMin = Math.min(60, Math.max(0, Math.floor((minObserved - 5) / 10) * 10));
+        const yMax = 100;
+        const yMid = Math.round((yMin + yMax) / 2);
+        const span = Math.max(yMax - yMin, 10);
+        const getY = (val) => padT + plotH - ((val - yMin) / span) * plotH;
+
+        const overallAvg = Math.round(validPoints.reduce((acc, p) => acc + p.rhAvg, 0) / validPoints.length);
+
+        let gridSvg = "";
+        [yMin, yMid, yMax].forEach(tick => {
+          const y = getY(tick).toFixed(1);
+          gridSvg += `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" ${tick > yMin ? 'stroke-dasharray="3,3"' : ""}/>
+            <text x="${padL - 6}" y="${(parseFloat(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${tick} %</text>
+          `;
+        });
+
+        const coords = validPoints.map(p => ({
+          x: getX(p.idx),
+          yAvg: getY(p.rhAvg),
+          yMin: getY(p.rhMin ?? p.rhAvg),
+          yMax: getY(p.rhMax ?? p.rhAvg),
+          rhAvg: p.rhAvg,
+          rhMin: p.rhMin ?? p.rhAvg,
+          rhMax: p.rhMax ?? p.rhAvg,
+          fullLabel: p.fullLabel,
+          idx: p.idx
+        }));
+
+        const upperStr = coords.map(c => `${c.x.toFixed(1)},${c.yMax.toFixed(1)}`).join(" L ");
+        const lowerStr = [...coords].reverse().map(c => `${c.x.toFixed(1)},${c.yMin.toFixed(1)}`).join(" L ");
+        const rangeBandPath = `M ${upperStr} L ${lowerStr} Z`;
+        const avgLinePoints = coords.map(c => `${c.x.toFixed(1)},${c.yAvg.toFixed(1)}`).join(" ");
+        const dotsSvg = coords.map(c =>
+          `<circle cx="${c.x.toFixed(1)}" cy="${c.yAvg.toFixed(1)}" r="2.7" fill="var(--accent)"/>`
+        ).join("");
+
+        const latest = coords[coords.length - 1];
+
+        return `
+          <div class="hist-chart-card">
+            <div class="hist-chart-readout" id="hist-chart-readout">
+              <span>Viimeisin (${latest.fullLabel}): <strong>${latest.rhAvg} %</strong> (${latest.rhMin}–${latest.rhMax} %)</span>
+              <span>30 vrk ka.: ${overallAvg} %</span>
+            </div>
+            <svg id="obs-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="30 päivän ilmankosteusgraafi">
+              ${gridSvg}
+              <path d="${rangeBandPath}" fill="var(--accent)" opacity="0.16"/>
+              <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${avgLinePoints}"/>
+              ${dotsSvg}
+              ${xLabelsSvg}
+              <line id="hist-hover-line" x1="${latest.x.toFixed(1)}" y1="${padT}" x2="${latest.x.toFixed(1)}" y2="${baseY}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.75"/>
+              <circle id="hist-hover-dot" cx="${latest.x.toFixed(1)}" cy="${latest.yAvg.toFixed(1)}" r="5" fill="var(--accent)" stroke="var(--card-bg)" stroke-width="2"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      // Default: snow depth ("snow")
       const rawMax = Math.max(...validPoints.map(p => p.snow), 0);
       const yMax = rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
       const yMid = Math.round(yMax / 2);
-
-      const getX = (i) => padL + (i / Math.max(days.length - 1, 1)) * plotW;
       const getY = (val) => padT + plotH - (val / yMax) * plotH;
 
-      const yTicks = [0, yMid, yMax];
       let gridSvg = "";
-      yTicks.forEach(tick => {
+      [0, yMid, yMax].forEach(tick => {
         const y = getY(tick).toFixed(1);
         gridSvg += `
           <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" ${tick > 0 ? 'stroke-dasharray="3,3"' : ""}/>
@@ -3842,24 +4107,13 @@
         y: getY(p.snow),
         snow: p.snow,
         fullLabel: p.fullLabel,
-        shortLabel: p.shortLabel,
         idx: p.idx
       }));
 
       const linePointsStr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
       const firstX = coords[0].x.toFixed(1);
       const lastX = coords[coords.length - 1].x.toFixed(1);
-      const baseY = (padT + plotH).toFixed(1);
       const areaPath = `M ${firstX},${baseY} L ${coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" L ")} L ${lastX},${baseY} Z`;
-
-      let xLabelsSvg = "";
-      days.forEach((d, i) => {
-        if (i % 5 === 0 || i === days.length - 1) {
-          const x = getX(i).toFixed(1);
-          xLabelsSvg += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${d.shortLabel}</text>`;
-        }
-      });
-
       const dotsSvg = coords.map(c =>
         `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.7" fill="var(--accent)"/>`
       ).join("");
@@ -3867,12 +4121,12 @@
       const latest = coords[coords.length - 1];
 
       return `
-        <div class="snow-chart-card">
-          <div class="snow-chart-readout" id="snow-chart-readout">
+        <div class="hist-chart-card">
+          <div class="hist-chart-readout" id="hist-chart-readout">
             <span>Viimeisin (${latest.fullLabel}): <strong>${latest.snow} cm</strong></span>
-            <span>Kosketa kaaviota tutkiaksesi päiviä</span>
+            <span>30 vrk ylin: ${rawMax} cm</span>
           </div>
-          <svg id="snow-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="30 päivän lumensyvyysgraafi">
+          <svg id="obs-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="30 päivän lumensyvyysgraafi">
             <defs>
               <linearGradient id="snowAreaGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
@@ -3884,36 +4138,61 @@
             <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePointsStr}"/>
             ${dotsSvg}
             ${xLabelsSvg}
-            <line id="snow-hover-line" x1="${latest.x.toFixed(1)}" y1="${padT}" x2="${latest.x.toFixed(1)}" y2="${baseY}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.75"/>
-            <circle id="snow-hover-dot" cx="${latest.x.toFixed(1)}" cy="${latest.y.toFixed(1)}" r="5" fill="var(--accent)" stroke="var(--card-bg)" stroke-width="2"/>
+            <line id="hist-hover-line" x1="${latest.x.toFixed(1)}" y1="${padT}" x2="${latest.x.toFixed(1)}" y2="${baseY}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.75"/>
+            <circle id="hist-hover-dot" cx="${latest.x.toFixed(1)}" cy="${latest.y.toFixed(1)}" r="5" fill="var(--accent)" stroke="var(--card-bg)" stroke-width="2"/>
           </svg>
         </div>
       `;
     }
 
-    function attachSnowChartInteractions(days) {
-      const svg = document.getElementById("snow-history-svg");
-      const readout = document.getElementById("snow-chart-readout");
-      const hoverLine = document.getElementById("snow-hover-line");
-      const hoverDot = document.getElementById("snow-hover-dot");
+    function attachObsChartInteractions(days, metric) {
+      const svg = document.getElementById("obs-history-svg");
+      const readout = document.getElementById("hist-chart-readout");
+      const hoverLine = document.getElementById("hist-hover-line");
+      const hoverDot = document.getElementById("hist-hover-dot");
       if (!svg || !readout || !hoverLine || !hoverDot) return;
 
-      const validPoints = days.map((d, idx) => ({ ...d, idx })).filter(d => d.snow !== null);
+      const isValid = (d) => {
+        if (metric === "rain") return d.rain !== null;
+        if (metric === "snow") return d.snow !== null;
+        return d.rhAvg !== null;
+      };
+
+      const validPoints = days.map((d, idx) => ({ ...d, idx })).filter(isValid);
       if (validPoints.length === 0) return;
 
       const W = 560;
       const H = 205;
-      const padL = 38;
+      const padL = 42;
       const padR = 16;
       const padT = 18;
       const padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
-      const rawMax = Math.max(...validPoints.map(p => p.snow), 0);
-      const yMax = rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
-
       const getX = (i) => padL + (i / Math.max(days.length - 1, 1)) * plotW;
-      const getY = (val) => padT + plotH - (val / yMax) * plotH;
+
+      let getY;
+      let rightSummary = "";
+
+      if (metric === "rain") {
+        const rawMax = Math.max(...validPoints.map(p => p.rain), 0);
+        const yMax = rawMax <= 5 ? 5 : rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
+        getY = (p) => padT + plotH - (p.rain / yMax) * plotH;
+        const totalRain = validPoints.reduce((acc, p) => acc + p.rain, 0);
+        rightSummary = `30 vrk yht.: ${formatMm(totalRain)}`;
+      } else if (metric === "humidity") {
+        const minObserved = Math.min(...validPoints.map(p => p.rhMin ?? p.rhAvg));
+        const yMin = Math.min(60, Math.max(0, Math.floor((minObserved - 5) / 10) * 10));
+        const span = Math.max(100 - yMin, 10);
+        getY = (p) => padT + plotH - ((p.rhAvg - yMin) / span) * plotH;
+        const overallAvg = Math.round(validPoints.reduce((acc, p) => acc + p.rhAvg, 0) / validPoints.length);
+        rightSummary = `30 vrk ka.: ${overallAvg} %`;
+      } else {
+        const rawMax = Math.max(...validPoints.map(p => p.snow), 0);
+        const yMax = rawMax <= 10 ? 10 : Math.ceil(rawMax / 5) * 5;
+        getY = (p) => padT + plotH - (p.snow / yMax) * plotH;
+        rightSummary = `30 vrk ylin: ${rawMax} cm`;
+      }
 
       const updateAtClientX = (clientX) => {
         const rect = svg.getBoundingClientRect();
@@ -3930,14 +4209,26 @@
         });
 
         const cx = getX(nearest.idx).toFixed(1);
-        const cy = getY(nearest.snow).toFixed(1);
+        const cy = getY(nearest).toFixed(1);
         hoverLine.setAttribute("x1", cx);
         hoverLine.setAttribute("x2", cx);
         hoverDot.setAttribute("cx", cx);
         hoverDot.setAttribute("cy", cy);
+
+        let leftHtml = "";
+        if (metric === "rain") {
+          leftHtml = `${nearest.fullLabel}: <strong>${formatMm(nearest.rain)}</strong>`;
+        } else if (metric === "humidity") {
+          const rMin = nearest.rhMin ?? nearest.rhAvg;
+          const rMax = nearest.rhMax ?? nearest.rhAvg;
+          leftHtml = `${nearest.fullLabel}: <strong>${nearest.rhAvg} %</strong> (${rMin}–${rMax} %)`;
+        } else {
+          leftHtml = `${nearest.fullLabel}: <strong>${nearest.snow} cm</strong>`;
+        }
+
         readout.innerHTML = `
-          <span>${nearest.fullLabel}: <strong>${nearest.snow} cm</strong></span>
-          <span>30 vrk huippu: ${rawMax} cm</span>
+          <span>${leftHtml}</span>
+          <span>${rightSummary}</span>
         `;
       };
 
@@ -3945,82 +4236,168 @@
       svg.addEventListener("pointerdown", (e) => updateAtClientX(e.clientX));
     }
 
-    async function openSnowHistoryModal(locationKey) {
-      activeSnowModalKey = locationKey;
-      const loc = getLocationByKey(locationKey);
-      const modal = document.getElementById("snow-history-modal");
-      const titleEl = document.getElementById("snow-modal-title");
-      const subEl = document.getElementById("snow-modal-sub");
-      const bodyEl = document.getElementById("snow-modal-body");
-
-      if (titleEl) titleEl.textContent = `❄️ Lumensyvyys – ${loc.shortName} (30 vrk)`;
-      if (subEl) subEl.textContent = `${loc.stationTitle} · päivittäinen lumensyvyys (cm)`;
-      renderSnowModalTabs(locationKey);
-
-      bodyEl.innerHTML = `<div class="status">Haetaan 30 päivän lumensyvyystietoja...</div>`;
-      modal.classList.remove("hidden");
-
-      try {
-        const { days, stationUsed } = await get30DaySnowHistory(loc);
-        if (activeSnowModalKey !== locationKey) return;
-
-        if (subEl) subEl.textContent = `Havaintoasema: ${stationUsed}`;
-
-        const valid = days.filter(d => d.snow !== null);
-        const currentSnow = valid.length > 0 ? valid[valid.length - 1].snow : null;
-        const firstSnow = valid.length > 0 ? valid[0].snow : null;
-        let maxSnow = null;
+    function buildObsStatsGridHtml(days, latestRhVal, metric) {
+      if (metric === "rain") {
+        const valid = days.filter(d => d.rain !== null);
+        const totalRain = valid.reduce((acc, d) => acc + d.rain, 0);
+        const rainyDays = valid.filter(d => d.rain >= 0.2).length;
+        let maxRain = null;
         let maxDateLabel = "–";
-
         valid.forEach(d => {
-          if (maxSnow === null || d.snow >= maxSnow) {
-            maxSnow = d.snow;
+          if (maxRain === null || d.rain >= maxRain) {
+            maxRain = d.rain;
             maxDateLabel = d.shortLabel;
           }
         });
 
-        const diffVal = currentSnow !== null && firstSnow !== null ? currentSnow - firstSnow : null;
-        const diffStr = diffVal === null
-          ? "–"
-          : diffVal > 0
-            ? `+${diffVal} cm`
-            : `${diffVal} cm`;
-
-        bodyEl.innerHTML = `
-          <div class="snow-stats-grid">
-            <div class="snow-stat-card">
-              <span class="snow-stat-label">Nyt</span>
-              <span class="snow-stat-value">${currentSnow !== null ? currentSnow + " cm" : "–"}</span>
-              <span class="snow-stat-sub">Tuorein havainto</span>
+        return `
+          <div class="hist-stats-grid">
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">30 vrk yhteensä</span>
+              <span class="hist-stat-value">${valid.length > 0 ? formatMm(totalRain) : "–"}</span>
+              <span class="hist-stat-sub">Koko jakson kertymä</span>
             </div>
-            <div class="snow-stat-card">
-              <span class="snow-stat-label">30 vrk ylin</span>
-              <span class="snow-stat-value">${maxSnow !== null ? maxSnow + " cm" : "–"}</span>
-              <span class="snow-stat-sub">${maxSnow !== null ? maxDateLabel : "Ei dataa"}</span>
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">Sateisin päivä</span>
+              <span class="hist-stat-value">${maxRain !== null ? formatMm(maxRain) : "–"}</span>
+              <span class="hist-stat-sub">${maxRain !== null && maxRain > 0 ? maxDateLabel : "Ei sadetta"}</span>
             </div>
-            <div class="snow-stat-card">
-              <span class="snow-stat-label">30 vrk muutos</span>
-              <span class="snow-stat-value">${diffStr}</span>
-              <span class="snow-stat-sub">Alusta tähän päivään</span>
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">Sadepäivät</span>
+              <span class="hist-stat-value">${valid.length > 0 ? rainyDays + " pv" : "–"}</span>
+              <span class="hist-stat-sub">≥ 0,2 mm sadetta</span>
             </div>
           </div>
-          ${renderSnowHistorySvg(days)}
+        `;
+      }
+
+      if (metric === "humidity") {
+        const valid = days.filter(d => d.rhAvg !== null);
+        const avgRh = valid.length > 0
+          ? Math.round(valid.reduce((acc, d) => acc + d.rhAvg, 0) / valid.length)
+          : null;
+        const minRh = valid.length > 0 ? Math.min(...valid.map(d => d.rhMin ?? d.rhAvg)) : null;
+        const maxRh = valid.length > 0 ? Math.max(...valid.map(d => d.rhMax ?? d.rhAvg)) : null;
+        const nowRh = latestRhVal !== null ? latestRhVal : (valid.length > 0 ? valid[valid.length - 1].rhAvg : null);
+
+        return `
+          <div class="hist-stats-grid">
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">Nyt</span>
+              <span class="hist-stat-value">${nowRh !== null ? nowRh + " %" : "–"}</span>
+              <span class="hist-stat-sub">Tuorein havainto</span>
+            </div>
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">30 vrk keskiarvo</span>
+              <span class="hist-stat-value">${avgRh !== null ? avgRh + " %" : "–"}</span>
+              <span class="hist-stat-sub">Päiväkeskiarvo</span>
+            </div>
+            <div class="hist-stat-card">
+              <span class="hist-stat-label">Vaihteluväli</span>
+              <span class="hist-stat-value">${minRh !== null && maxRh !== null ? `${minRh}–${maxRh} %` : "–"}</span>
+              <span class="hist-stat-sub">Alin ja ylin havainto</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Snow depth ("snow")
+      const valid = days.filter(d => d.snow !== null);
+      const currentSnow = valid.length > 0 ? valid[valid.length - 1].snow : null;
+      const firstSnow = valid.length > 0 ? valid[0].snow : null;
+      let maxSnow = null;
+      let maxDateLabel = "–";
+
+      valid.forEach(d => {
+        if (maxSnow === null || d.snow >= maxSnow) {
+          maxSnow = d.snow;
+          maxDateLabel = d.shortLabel;
+        }
+      });
+
+      const diffVal = currentSnow !== null && firstSnow !== null ? currentSnow - firstSnow : null;
+      const diffStr = diffVal === null
+        ? "–"
+        : diffVal > 0
+          ? `+${diffVal} cm`
+          : `${diffVal} cm`;
+
+      return `
+        <div class="hist-stats-grid">
+          <div class="hist-stat-card">
+            <span class="hist-stat-label">Nyt</span>
+            <span class="hist-stat-value">${currentSnow !== null ? currentSnow + " cm" : "–"}</span>
+            <span class="hist-stat-sub">Tuorein havainto</span>
+          </div>
+          <div class="hist-stat-card">
+            <span class="hist-stat-label">30 vrk ylin</span>
+            <span class="hist-stat-value">${maxSnow !== null ? maxSnow + " cm" : "–"}</span>
+            <span class="hist-stat-sub">${maxSnow !== null ? maxDateLabel : "Ei dataa"}</span>
+          </div>
+          <div class="hist-stat-card">
+            <span class="hist-stat-label">30 vrk muutos</span>
+            <span class="hist-stat-value">${diffStr}</span>
+            <span class="hist-stat-sub">Alusta tähän päivään</span>
+          </div>
+        </div>
+      `;
+    }
+
+    async function openObsHistoryModal(locationKey, metric = "rain") {
+      activeHistLocationKey = locationKey;
+      activeHistMetric = metric;
+
+      const loc = getLocationByKey(locationKey);
+      const modal = document.getElementById("obs-history-modal");
+      const titleEl = document.getElementById("obs-modal-title");
+      const subEl = document.getElementById("obs-modal-sub");
+      const bodyEl = document.getElementById("obs-modal-body");
+
+      const metricTitles = {
+        rain: `💧 Sademäärä – ${loc.shortName} (30 vrk)`,
+        snow: `❄️ Lumensyvyys – ${loc.shortName} (30 vrk)`,
+        humidity: `💦 Ilmankosteus – ${loc.shortName} (30 vrk)`
+      };
+      const metricSubs = {
+        rain: `${loc.stationTitle} · vuorokauden sadekertymä (mm)`,
+        snow: `${loc.stationTitle} · päivittäinen lumensyvyys (cm)`,
+        humidity: `${loc.stationTitle} · suhteellinen kosteus (%)`
+      };
+
+      if (titleEl) titleEl.textContent = metricTitles[metric] || metricTitles.rain;
+      if (subEl) subEl.textContent = metricSubs[metric] || metricSubs.rain;
+      renderObsModalTabs(locationKey, metric);
+
+      if (!obsHistoryCache[loc.key]) {
+        bodyEl.innerHTML = `<div class="status">Haetaan 30 päivän havaintotilastoja...</div>`;
+      }
+      modal.classList.remove("hidden");
+
+      try {
+        const { days, latestRhVal, stationUsed } = await get30DayObsHistory(loc);
+        if (activeHistLocationKey !== locationKey || activeHistMetric !== metric) return;
+
+        if (subEl) subEl.textContent = `Havaintoasema: ${stationUsed}`;
+
+        bodyEl.innerHTML = `
+          ${buildObsStatsGridHtml(days, latestRhVal, metric)}
+          ${renderObsHistorySvg(days, metric)}
         `;
 
-        attachSnowChartInteractions(days);
+        attachObsChartInteractions(days, metric);
       } catch (err) {
-        if (activeSnowModalKey !== locationKey) return;
-        bodyEl.innerHTML = `<div class="status error">Lumensyvyyshistorian haku epäonnistui (${err.message}).</div>`;
+        if (activeHistLocationKey !== locationKey || activeHistMetric !== metric) return;
+        bodyEl.innerHTML = `<div class="status error">Havaintotilaston haku epäonnistui (${err.message}).</div>`;
       }
     }
 
-    function closeSnowHistoryModal() {
-      document.getElementById("snow-history-modal").classList.add("hidden");
+    function closeObsHistoryModal() {
+      document.getElementById("obs-history-modal").classList.add("hidden");
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeSnowHistoryModal();
+        closeObsHistoryModal();
         closeInstallModal();
       }
     });
